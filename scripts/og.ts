@@ -1,6 +1,7 @@
 /**
- * Renders public/og.png (1200x630, the social card) and public/apple-touch-icon.png from SVG with
- * resvg and the bundled Inter. Run: bun run og
+ * Renders public/og.png (1200x630, the social card), public/apple-touch-icon.png, and the search
+ * favicons (public/icon-192.png and public/favicon.ico, sizes in multiples of 48 as Google asks)
+ * from SVG with resvg and the bundled Inter. Run: bun run og
  * Provenance: drawn entirely in this script from the Ridgeline icon's colours; no external imagery.
  */
 import { Resvg } from "@resvg/resvg-js";
@@ -38,4 +39,33 @@ const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" v
 const opts = { font: { fontFiles: fonts, loadSystemFonts: false, defaultFontFamily: "Inter" } };
 writeFileSync("public/og.png", new Resvg(og, opts).render().asPng());
 writeFileSync("public/apple-touch-icon.png", new Resvg(icon, opts).render().asPng());
-console.log("Wrote public/og.png and public/apple-touch-icon.png");
+
+/** The rounded tile as a square PNG of the given size, the same artwork as public/favicon.svg. */
+function tile(size: number): Buffer {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">${logo(true)}</svg>`;
+  return Buffer.from(new Resvg(svg, opts).render().asPng());
+}
+
+/** An .ico holding PNG images (supported by every current browser and crawler). */
+function ico(images: { size: number; png: Buffer }[]): Buffer {
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(1, 2); // type: icon
+  header.writeUInt16LE(images.length, 4);
+  let offset = 6 + 16 * images.length;
+  const entries = images.map(({ size, png }) => {
+    const e = Buffer.alloc(16);
+    e.writeUInt8(size >= 256 ? 0 : size, 0);
+    e.writeUInt8(size >= 256 ? 0 : size, 1);
+    e.writeUInt16LE(1, 4); // colour planes
+    e.writeUInt16LE(32, 6); // bits per pixel
+    e.writeUInt32LE(png.length, 8);
+    e.writeUInt32LE(offset, 12);
+    offset += png.length;
+    return e;
+  });
+  return Buffer.concat([header, ...entries, ...images.map((i) => i.png)]);
+}
+
+writeFileSync("public/icon-192.png", tile(192));
+writeFileSync("public/favicon.ico", ico([16, 32, 48].map((size) => ({ size, png: tile(size) }))));
+console.log("Wrote public/og.png, public/apple-touch-icon.png, public/icon-192.png and public/favicon.ico");
