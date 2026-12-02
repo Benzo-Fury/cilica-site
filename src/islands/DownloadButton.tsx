@@ -11,8 +11,8 @@ export interface Downloads { mac?: Target; win?: Target; linux?: Target; fallbac
 const LABEL: Record<OS, string> = { mac: "Download for macOS", win: "Download for Windows", linux: "Download for Linux" };
 const META: Record<OS, string> = {
   mac: "Free. Apple silicon, macOS 14.4 or later.",
-  win: "Free. Early build for Windows 10 and 11.",
-  linux: "Free. Early build, AppImage for x86-64.",
+  win: "Free. Windows 10 and 11.",
+  linux: "Free. AppImage for x86-64.",
 };
 
 interface Props { downloads: Downloads; size?: "lg" | "md" | "sm"; meta?: boolean; short?: boolean }

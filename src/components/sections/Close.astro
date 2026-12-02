@@ -11,11 +11,11 @@ const { release, downloads } = Astro.props;
 const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
 const others = [
   release.mac && { Logo: MacLogo, label: "macOS, Apple silicon", file: ".dmg", a: release.mac },
-  release.win && { Logo: WindowsLogo, label: "Windows 10 and 11", file: "Setup .exe", a: release.win, early: true },
-  release.appImage && { Logo: LinuxLogo, label: "Linux, x86-64", file: "AppImage", a: release.appImage, early: true },
-  release.deb && { Logo: LinuxLogo, label: "Debian and Ubuntu", file: ".deb", a: release.deb, early: true },
-  release.rpm && { Logo: LinuxLogo, label: "Fedora and openSUSE", file: ".rpm", a: release.rpm, early: true },
-].filter(Boolean) as { Logo: typeof MacLogo; label: string; file: string; a: { url: string; size: number }; early?: boolean }[];
+  release.win && { Logo: WindowsLogo, label: "Windows 10 and 11", file: "Setup .exe", a: release.win },
+  release.appImage && { Logo: LinuxLogo, label: "Linux, x86-64", file: "AppImage", a: release.appImage },
+  release.deb && { Logo: LinuxLogo, label: "Debian and Ubuntu", file: ".deb", a: release.deb },
+  release.rpm && { Logo: LinuxLogo, label: "Fedora and openSUSE", file: ".rpm", a: release.rpm },
+].filter(Boolean) as { Logo: typeof MacLogo; label: string; file: string; a: { url: string; size: number } }[];
 ---
 <section class="band band-6 close" id="download" aria-labelledby="close-h">
   <canvas class="seam" data-ridge-edge="r5" data-seed="4" aria-hidden="true"></canvas>
@@ -42,7 +42,7 @@ const others = [
         {others.map((o) => (
           <a class="dl-row" href={o.a.url}>
             <o.Logo width={16} height={16} />
-            <span class="dl-row-l">{o.label}{o.early && <span class="dl-early">Early build</span>}</span>
+            <span class="dl-row-l">{o.label}</span>
             <span class="dl-row-f mono">{o.file} · {mb(o.a.size)}</span>
             <Icon name="ArrowDown" class="i-xs drop" />
           </a>

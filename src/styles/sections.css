@@ -607,7 +607,6 @@
 .dl-row svg { flex: none; color: var(--ink-2); }
 .dl-row-l { flex: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .dl-row-f { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
-.dl-early { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--warning-soft); color: var(--warning); }
 .dl-row .drop, .dl-row .lift { transition: transform var(--spring-snappy-dur) var(--spring-snappy); color: var(--ink-3); }
 .dl-row-all { color: var(--ink-2); }
 @media (max-width: 480px) { .dl-row-f { display: none; } }

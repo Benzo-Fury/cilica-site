@@ -189,7 +189,7 @@ Graphite on warm white, with the icon's creams and taupes as the art and its ink
 - **Recording Red** (rec; dark `#f85452`; island-rec `#f85452`): only for recording. Used for the breathing dot and the island's stop square.
 - **Home Amber** (home-accent, home-accent-text, home-accent-soft): the sun in the hero sky, the Home faces tile, and the user's own marks, which the app also draws in amber (tags, jottings, the "Is this Sam?" question chip, the inbox badge).
 - **Speaker colours** (app `speaker-1…8` with `-soft`): people only. Used for avatar rings, voiceprints, owners and person nodes in the graph.
-- **Success / Danger / Warning**: success is for accepted hunks and the privacy shield. Danger is for deleted text and the delete confirm. Warning is for the "Early build" pill.
+- **Success / Danger / Warning**: success is for accepted hunks and the privacy shield. Danger is for deleted text and the delete confirm.
 
 ### Neutral
 - **Canvas / Raised / Sunken** (canvas, raised, sunken): the app's surfaces. Mocks sit on canvas, cards on raised, and wells (hunks, receipts, jots, stages) on sunken.
@@ -255,7 +255,7 @@ Corners are the app's soft radii, multiplied by `--sq`, which is 1.45 where `cor
 - **Icon one-shots:** trailing arrows nudge (translateX 3px), lift (2px, −2px for external links) or drop (2px down for downloads) on hover.
 
 ### Download button (signature)
-The primary action. It detects the OS (userAgentData, then platform), and is server-rendered as macOS so hydration never shifts layout. The Apple, Windows and Linux marks swap on the bouncy spring, and the label crossfades on the smooth spring. A `cilica:os` event lets other controls pick the OS. On mobile it links to `#download` and explains that Cilica is a desktop app. The optional meta line gives platform terms and a mono file size from the release. Windows and Linux carry an amber "Early build" pill in the download list.
+The primary action. It detects the OS (userAgentData, then platform), and is server-rendered as macOS so hydration never shifts layout. The Apple, Windows and Linux marks swap on the bouncy spring, and the label crossfades on the smooth spring. A `cilica:os` event lets other controls pick the OS. On mobile it links to `#download` and explains that Cilica is a desktop app. The optional meta line gives platform terms and a mono file size from the release.
 
 ### Nav
 A fixed bar, 54px high, at most 1200px wide, inset 10px from the top. It is transparent at rest and becomes `glass-strong` after 12px of scroll. It holds the app icon and the word "Cilica", three section links (Features, Meetings, Pricing; 14px, ink-2), a fill-hover wash that slides under the hovered link on the snappy spring, a GitHub ghost button and a small Download.
