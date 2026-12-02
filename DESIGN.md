@@ -294,6 +294,9 @@ The springs are the app's own: snappy 0.2s / 0.15, smooth 0.3s / 0.1, bouncy 0.3
 ### Dithered ridgelines (signature art)
 These are drawn in `src/scripts/ridgeline.ts` as smooth filled curves at the device pixel ratio (capped at 2), with no dither. The hero sky has four ridge layers (haze, ridge 1, ridge 2, band 1 in front), with the horizon pinned 150px below the app window's top edge so nothing is drawn behind the words. There is no sun, cloud or star; the icon has none. Each seam draws the band above, then one icon ridge (r2, r3, r4, r5 going down the page), then this band in front. All colours are read from CSS tokens, so the art repaints on theme change.
 
+### Pixel illustrations (server pages only)
+`/self-host` and the docs carry the pixel illustrations from the Cilica server's account pages (`cilica-server/src/web/client/art.tsx`): an object in front of a dithered sun, 24 × 20 art pixels, in six inks mixed from the tokens (outline, fill, shade, grey, warm, strong warm; the warm is home-accent, the sun's colour). They are drawn in code in `src/lib/pixelArt.ts` and printed at build time as inline SVG with `shape-rendering: crispEdges` (`PixelArt.astro`), so they ship no script and follow the theme through the `--px-*` properties in `selfhost.css`. The `/self-host` hero is a larger scene in the same style (96 × 40): a three-unit rack with a padlock, a laptop and a browser window joined to it by dotted lines. It has no ground of its own and stands on the smooth ridge of the next section's seam. Its lights blink and a dot runs along each line (opacity only, in steps; still under reduced motion). The user asked for these on the server pages (1 Dec); the rest of the site keeps the ridgelines as its only art, and the ridges themselves stay smooth.
+
 ### Docs (`/docs/`)
 The docs are part of the site and use its tokens, bands and springs unchanged; nothing there has a colour or radius of its own. Pages are Markdown in `src/docs/<part>/<slug>.md`, ordered by `src/lib/docs/nav.ts` and rendered at build time by `src/lib/docs/render.ts`; styles are in `src/styles/docs.css`, the few click handlers in `src/scripts/docs.ts`.
 - **Home.** Steps down the bands like every page: the title and a four-step path on band 1, every page as a plain three-column index on band 2, self-hosting in its own row on band 3, then the ink footer. No cards (user, 2 Dec).
@@ -320,7 +323,7 @@ The docs are part of the site and use its tokens, bands and springs unchanged; n
 - **Don't** put glass on a mock, card or section. Glass is for floating controls only.
 - **Don't** add inner light (`inset 0 1px 0 …`) or inner glows to any surface.
 - **Don't** fade content from zero opacity on reveal, or loop a demo forever.
-- **Don't** use ridge colours on controls or text, or add art other than the ridgelines.
+- **Don't** use ridge colours on controls or text, or add art other than the ridgelines and, on the server pages, the pixel illustrations.
 - **Don't** use emoji, "Success!", uppercase labels or small labels above headings. Don't call the assistant "AI" outside category or SEO needs.
 - **Don't** edit `src/styles/tokens.css`. Change the app's `tokens.json` and copy it over.
 - **Don't** treat these detector findings as defects. Both are kept on purpose:

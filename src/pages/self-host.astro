@@ -1,0 +1,192 @@
+---
+/**
+ * /self-host: for someone who already knows the server can be self-hosted. What they get, how it
+ * works at a high level, why they'd run one, and who may run it for free. The steps themselves
+ * live in the docs.
+ */
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Icon from "../components/Icon.astro";
+import PixelArt from "../components/PixelArt.astro";
+import Close from "../components/sections/Close.astro";
+import { getRelease, downloadsFor } from "../lib/release";
+import { serverScene } from "../lib/pixelArt";
+import { features, sees, sealed, exceptions, needs, reasons, free, questions, guideUrl, licenceUrl } from "../lib/selfhost";
+import { SITE, breadcrumb, faq, webPage } from "../lib/schema";
+import "../styles/selfhost.css";
+
+const release = await getRelease();
+const downloads = downloadsFor(release);
+const url = `${SITE}/self-host/`;
+const title = "Self-host Cilica: run the sync server yourself";
+const description = "Run Cilica's server on your own machine: end-to-end encrypted sync, sharing, the web editor, an admin dashboard and an API. Free for personal use and companies of up to 10 people.";
+const { scene, lights, dots } = serverScene();
+const schema = [webPage({ url, name: title, description, breadcrumb: true }), breadcrumb(url, "Self-host"), faq(url, questions)];
+---
+<Base title={title} description={description} schema={schema}>
+  <Nav downloads={downloads} />
+  <main>
+    <section class="band band-1 sh-top" id="top" aria-labelledby="sh-h">
+      <div class="wrap sh-top-in">
+        <h1 class="t-hero sh-h" id="sh-h">Your notes, on your own server.</h1>
+        <p class="t-lead sh-lead">Sync, sharing and the web editor, run from a machine you control. The server stores your notes encrypted and holds no key to open them.</p>
+        <div class="hero-act">
+          <a class="btn btn-primary btn-lg" href={guideUrl}>Read the setup guide<Icon name="ArrowRight" class="i-sm nudge" /></a>
+          <a class="hero-link" href="#what">See what you get<Icon name="ArrowDown" class="i-sm" /></a>
+        </div>
+        <p class="hero-note">Free for personal use and for companies of up to 10 people.</p>
+        <svg class="px sh-scene" viewBox={`0 0 ${scene.w} ${scene.h}`} width={scene.w * 9} height={scene.h * 9} shape-rendering="crispEdges" role="img" aria-label="A pixel drawing of a server rack with a padlock on it, joined by dotted lines to a laptop on one side and a browser window on the other.">
+          {scene.paths.map((p) => <path class={`px-${p.ink}`} d={p.d} />)}
+          {lights.map((l, i) => <rect class={`px-${l.ink} sh-light`} style={`--i:${i}`} x={l.x} y={l.y} width={l.w} height={l.h} />)}
+          {dots.map((d, i) => <rect class={`px-${d.ink} sh-dot`} style={`--i:${i}`} x={d.x} y={d.y} width={d.w} height={d.h} />)}
+        </svg>
+      </div>
+    </section>
+
+    <section class="band band-2" id="what" aria-labelledby="sh-what-h">
+      <canvas class="seam" data-ridge-edge="r2" data-seed="1" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 class="t-h2" id="sh-what-h">Everything Cilica does online.</h2>
+          <p class="t-lead">Cilica works in full without a server. Add one and these switch on, for you and for anyone you give an account.</p>
+        </div>
+        <ul class="sh-grid">
+          {features.map((f) => (
+            <li data-reveal>
+              <PixelArt name={f.art} class="px-sm" />
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band-3" id="how" aria-labelledby="sh-how-h">
+      <canvas class="seam" data-ridge-edge="r3" data-seed="3" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 class="t-h2" id="sh-how-h">It keeps what it can't read.</h2>
+          <p class="t-lead">Your devices encrypt every note before it leaves them, and only your devices hold the keys. The server's job is to store the result and pass it along.</p>
+        </div>
+
+        <figure class="sh-flow" data-reveal aria-label="A note as it is on your computer, and the same note as the server stores it.">
+          <div class="sh-node sq">
+            <div class="sh-node-hd"><PixelArt name="laptop" class="px-xs" /><div><b>Your computer</b><span>Holds the keys</span></div></div>
+            <div class="sh-note">
+              <b>Roadmap review</b>
+              <p>Ship the import fix before the beta.</p>
+              <p>Ask <span class="sh-wl">Sam</span> about pricing by Friday.</p>
+            </div>
+          </div>
+          <div class="sh-wire" aria-hidden="true"><Icon name="Lock" class="i-sm" /><span>Encrypted here</span></div>
+          <div class="sh-node sq">
+            <div class="sh-node-hd"><PixelArt name="server" class="px-xs" /><div><b>Your server</b><span>Holds no keys</span></div></div>
+            <div class="sh-note sh-cipher mono" aria-label="The same note as unreadable ciphertext">
+              <p>k3Jf0uX2pQ9vLm1cTz8rYb7W</p>
+              <p>e5NhA0sVd4GqRj6uKx2oPw9ZcMf1</p>
+              <p>t7BiL3yEn8HaUs5vDq0XgJr4kCw6oZ</p>
+            </div>
+            <dl class="sh-meta">
+              <div><dt>Size</dt><dd class="mono">4.2 KB</dd></div>
+              <div><dt>Changed</dt><dd class="mono">14:02</dd></div>
+              <div><dt>From</dt><dd>Your laptop</dd></div>
+            </dl>
+          </div>
+          <div class="sh-wire" aria-hidden="true"><Icon name="ArrowRight" class="i-sm" /><span>Stored as it arrived</span></div>
+          <div class="sh-node sh-node-sm sq">
+            <div class="sh-node-hd"><PixelArt name="backup" class="px-xs" /><div><b>PostgreSQL and files</b><span>On your disk or S3</span></div></div>
+          </div>
+        </figure>
+
+        <div class="sh-two">
+          <div data-reveal>
+            <h3 class="t-h3">What the server holds</h3>
+            <ul class="sh-list">{sees.map((x) => <li><Icon name="Eye" class="i-sm" /><span>{x}</span></li>)}</ul>
+          </div>
+          <div data-reveal>
+            <h3 class="t-h3">What stays sealed</h3>
+            <ul class="sh-list">{sealed.map((x) => <li><Icon name="Lock" class="i-sm" /><span>{x}</span></li>)}</ul>
+          </div>
+        </div>
+
+        <div class="sh-except sq" data-reveal>
+          <h3>Three things you can switch on work differently</h3>
+          <p>Each one needs the server to handle content while it works, so each is off until an admin sets it up and you choose to use it.</p>
+          <ul>{exceptions.map((x) => <li><b>{x.title}</b> {x.body}</li>)}</ul>
+        </div>
+
+        <div class="sh-run" data-reveal>
+          <div class="sh-run-text">
+            <h3 class="t-h3">Up in four commands</h3>
+            <p>The server is one process and a PostgreSQL database. From a copy of its source, Docker Compose builds and starts both; a single binary works too. The first start prints a link for creating the owner account, and from then on you run it from the dashboard.</p>
+            <ol class="sh-steps">
+              <li><b>Start it.</b> Copy the example settings, set your address, make a master key and bring it up behind your reverse proxy.</li>
+              <li><b>Create the owner.</b> Open the setup link from the log, then add a passkey or two-factor.</li>
+              <li><b>Sign in from Cilica.</b> In Settings, under Account and sync, enter your server's address. Your notes start syncing once you've signed in.</li>
+            </ol>
+            <a class="sh-more" href={guideUrl}>The full guide, step by step<Icon name="ArrowRight" class="i-xs nudge" /></a>
+          </div>
+          <div class="sh-term sq" role="img" aria-label="Terminal: cp .env.example .env, docker compose run --rm server keygen, docker compose up -d, docker compose logs server.">
+            <div class="sh-term-bar"><span class="lights"><i></i><i></i><i></i></span><span>Terminal</span></div>
+            <pre class="mono"><code><span class="sh-p">$</span> cp .env.example .env
+<span class="sh-p">$</span> docker compose run --rm server keygen
+<span class="sh-p">$</span> docker compose up -d
+<span class="sh-p">$</span> docker compose logs server
+<span class="sh-o">this server has no owner yet; open the</span>
+<span class="sh-o">dashboard and use this setup code</span>
+<span class="sh-o">https://notes.example.com/admin/setup?code=…</span></code></pre>
+          </div>
+        </div>
+
+        <div class="sh-needs" data-reveal>
+          <h3 class="t-h3">What you need</h3>
+          <dl>
+            {needs.map((n) => <div><dt>{n.label}</dt><dd>{n.body}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-4" id="why" aria-labelledby="sh-why-h">
+      <canvas class="seam" data-ridge-edge="r4" data-seed="2" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="sec-head" data-reveal><h2 class="t-h2" id="sh-why-h">Why run your own.</h2></div>
+        <ul class="cmp-points">
+          {reasons.map((p) => <li data-reveal><h3>{p.title}</h3><p>{p.body}</p></li>)}
+        </ul>
+
+        <div class="sh-free sq" data-reveal>
+          <div class="sh-free-hd">
+            <PixelArt name="person" class="px-sm" />
+            <div>
+              <h2 class="t-h3">Free for you and for small teams</h2>
+              <p>The server's source is public under the Cilica Server License. It's source-available rather than open source: you can read it, change it and run it within these terms.</p>
+            </div>
+          </div>
+          <ul class="sh-free-list">
+            {free.map((f) => <li><Icon name={f.ok ? "Check" : "Minus"} class="i-sm" /><span><b>{f.title}</b> {f.body}</span></li>)}
+          </ul>
+          <a class="sh-more" href={licenceUrl}>Read the licence<Icon name="ArrowUpRight" class="i-xs" /></a>
+        </div>
+
+        <div class="sec-head sh-faq-head" data-reveal><h2 class="t-h2" id="sh-faq-h">Questions</h2></div>
+        <dl class="cmp-faq">
+          {questions.map((f) => <div data-reveal><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+        </dl>
+        <div class="sh-end" data-reveal>
+          <a class="btn btn-primary btn-lg" href={guideUrl}>Read the setup guide<Icon name="ArrowRight" class="i-sm nudge" /></a>
+          <a class="hero-link" href="/docs/">All the docs<Icon name="ArrowRight" class="i-sm nudge" /></a>
+        </div>
+      </div>
+    </section>
+
+    <Close release={release} downloads={downloads} />
+  </main>
+</Base>
+<script>
+  import { startRidgelines } from "../scripts/ridgeline";
+  import { startReveal } from "../scripts/reveal";
+  startRidgelines();
+  startReveal();
+</script>
