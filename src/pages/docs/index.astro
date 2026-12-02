@@ -1,0 +1,175 @@
+---
+/**
+ * The docs home, in the shape of the site's other pages: the words centred over a shelf of section
+ * drawings standing on the ridge, four first pages, every app page by section with a few of the
+ * small touches, then self-hosting. It steps down the site's bands like the other pages.
+ */
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Icon from "../../components/Icon.astro";
+import PixelArt from "../../components/PixelArt.astro";
+import { getRelease, downloadsFor } from "../../lib/release";
+import { SECTIONS, href } from "../../lib/docs/nav";
+import { PAGES } from "../../lib/docs/content";
+import { render } from "../../lib/docs/render";
+import type { ArtName } from "../../lib/pixelArt";
+import { SITE, breadcrumb, webPage } from "../../lib/schema";
+import "../../styles/px.css";
+import "../../styles/docs.css";
+
+const downloads = downloadsFor(await getRelease());
+const url = `${SITE}/docs/`;
+const title = "Cilica docs: notes, the assistant, meetings and self-hosting";
+const description = "How to use Cilica: write notes, ask the assistant, record meetings, sync and share, and run the server yourself.";
+const anchor = (name: string) => `dh-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`;
+// What the search at the top looks through: every page, and every heading on each page.
+const index = SECTIONS.flatMap((s) => s.groups.flatMap((g) => g.pages.flatMap((id) => [
+  { t: PAGES[id].title, d: PAGES[id].description, w: s.name, u: href(id) },
+  ...render(PAGES[id].body).toc.filter((h) => h.text !== "Related").map((h) => ({ t: h.text, d: "", w: PAGES[id].title, u: `${href(id)}#${h.id}` })),
+])));
+const popular = ["using/install", "using/ask-cilica", "using/keyboard-shortcuts", "self-hosting/quick-start"];
+const guide = SECTIONS.filter((s) => s.name !== "Self-hosting");
+const host = SECTIONS.find((s) => s.name === "Self-hosting")!;
+const path: { id: string; art: ArtName; title: string; text: string }[] = [
+  { id: "using/install", art: "laptop", title: "Install Cilica", text: "Download it for your computer and go through setup." },
+  { id: "using/first-note", art: "note", title: "Write your first note", text: "A ten-minute tour of the whole app." },
+  { id: "using/ask-cilica", art: "gateway", title: "Ask Cilica", text: "Have it find, sort or rewrite a note, and check what it changed." },
+  { id: "using/record-a-meeting", art: "mic", title: "Record a meeting", text: "Notes from a call, with no bot joining it." },
+];
+const touches: { art: ArtName; title: string; text: string; to: string }[] = [
+  { art: "jar", title: "The swear jar", text: "Every swear in a meeting or a note puts a coin in. It empties on Mondays.", to: "#the-swear-jar" },
+  { art: "trophy", title: "Achievements", text: "Twelve pixel badges for things you've done, grey until you earn them.", to: "#achievements" },
+  { art: "buoy", title: "Rare sightings", text: "Leave Open water on, and a few times a month something passes through.", to: "#rare-sightings-on-open-water" },
+];
+---
+<Base title={title} description={description} schema={[webPage({ url, name: title, description, breadcrumb: true }), breadcrumb(url, "Docs")]}>
+  <Nav downloads={downloads} />
+  <main>
+    <section class="band band-1 dh-top" id="top" aria-labelledby="dh-h">
+      <div class="wrap dh-top-in">
+        <h1 class="t-hero dh-h" id="dh-h">Cilica docs</h1>
+        <p class="t-lead dh-lead">Everything Cilica does, written down. How to write, ask Cilica, record meetings and make the app your own, and how to run the server yourself.</p>
+        <div class="dh-search" data-dh-search>
+          <label class="dh-search-field sq">
+            <Icon name="Search" class="i-sm" />
+            <input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="dh-results" aria-autocomplete="list" data-dh-q />
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <ul class="dh-results sq" id="dh-results" role="listbox" aria-label="Search results" hidden data-dh-results></ul>
+          <script type="application/json" data-dh-index set:html={JSON.stringify(index)} />
+        </div>
+        <p class="dh-popular"><span>Popular:</span>{popular.map((id) => <a href={href(id)}>{PAGES[id].title}</a>)}</p>
+        <nav class="dh-shelf" aria-label="Sections">
+          {SECTIONS.map((s, i) => (
+            <a href={`#${s.name === "Self-hosting" ? "dh-host" : anchor(s.name)}`} style={`--i:${i}`}>
+              <PixelArt name={s.art} />
+              <span>{s.name}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+
+    <section class="band band-2" aria-labelledby="dh-start-h">
+      <canvas class="seam" data-ridge-edge="r2" data-seed="1" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 class="t-h2" id="dh-start-h">Start here</h2>
+          <p class="t-lead">Install it, write a note, ask Cilica about it, then record a call. Most people read these four first.</p>
+        </div>
+        <ol class="dh-path">
+          {path.map((p) => (
+            <li data-reveal>
+              <a href={href(p.id)}>
+                <PixelArt name={p.art} class="px-sm" />
+                <b>{p.title}</b>
+                <span>{p.text}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="band band-3" aria-labelledby="dh-app-h">
+      <canvas class="seam" data-ridge-edge="r3" data-seed="3" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 class="t-h2" id="dh-app-h">Using Cilica</h2>
+          <p class="t-lead">Grouped the way the sidebar is. Pick a section, or use the filter at the top of any page.</p>
+        </div>
+        <div class="dh-index">
+          {guide.map((s) => (
+            <section class="dh-sec" id={anchor(s.name)} aria-labelledby={`${anchor(s.name)}-h`} data-reveal>
+              <PixelArt name={s.art} class="px-xs" />
+              <h3 id={`${anchor(s.name)}-h`}>{s.name}</h3>
+              <p>{s.blurb}</p>
+              {s.groups.map((g) => (
+                <div class="dh-group">
+                  {g.label && <b>{g.label}</b>}
+                  <ul>{g.pages.map((id) => <li><a href={href(id)}>{PAGES[id].title}</a></li>)}</ul>
+                </div>
+              ))}
+            </section>
+          ))}
+        </div>
+
+        <div class="dh-touches sq" data-reveal>
+          <div class="dh-touches-hd">
+            <h3>And a few things just for fun</h3>
+            <p>Small details that are there for the pleasure of it. Each one can be switched off, and some are left for you to find.</p>
+            <a class="dh-more" href={href("using/small-touches")}>All the small touches<Icon name="ArrowRight" class="i-xs nudge" /></a>
+          </div>
+          <ul>
+            {touches.map((t) => (
+              <li>
+                <a href={`${href("using/small-touches")}${t.to}`}>
+                  <PixelArt name={t.art} class="px-xs" />
+                  <b>{t.title}</b>
+                  <span>{t.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-4" id="dh-host" aria-labelledby="dh-host-h">
+      <canvas class="seam" data-ridge-edge="r4" data-seed="2" aria-hidden="true"></canvas>
+      <div class="wrap dh-host">
+        <div class="dh-host-hd" data-reveal>
+          <PixelArt name="server" class="px-md" />
+          <h2 class="t-h2" id="dh-host-h">Self-hosting</h2>
+          <p class="t-lead">Sync, sharing and the web editor from a machine you control. The server stores your notes encrypted and holds no key to open them.</p>
+          <div class="dh-host-act">
+            <a class="btn btn-primary" href={href("self-hosting/quick-start")}>Start with the quick start<Icon name="ArrowRight" class="i-sm nudge" /></a>
+            <a class="dh-more" href="/self-host/">Why run your own<Icon name="ArrowRight" class="i-xs nudge" /></a>
+          </div>
+        </div>
+        <div class="dh-cols" data-reveal>
+          {host.groups.map((g) => (
+            <div class="dh-group">
+              <b>{g.label}</b>
+              <ul>{g.pages.map((id) => <li><a href={href(id)}>{PAGES[id].title}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-6 docs-end">
+      <canvas class="seam" data-ridge-edge="r5" data-seed="4" aria-hidden="true"></canvas>
+      <Footer />
+    </section>
+  </main>
+</Base>
+<script>
+  import { startRidgelines } from "../../scripts/ridgeline";
+  import { startReveal } from "../../scripts/reveal";
+  import { startDocsSearch } from "../../scripts/docsSearch";
+  startRidgelines();
+  startReveal();
+  startDocsSearch();
+</script>

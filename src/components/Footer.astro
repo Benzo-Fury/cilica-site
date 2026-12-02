@@ -12,6 +12,7 @@ const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
     <a class="nav-brand" href="#top"><Logo size={24} />Cilica</a>
     <nav class="foot-links" aria-label="Footer">
       <a href={repoUrl}><GitHubLogo width={14} height={14} />GitHub</a>
+      <a href="/docs/" aria-current={Astro.url.pathname.startsWith("/docs") ? "page" : undefined}>Docs</a>
       <a href={releasesUrl}>Changelog</a>
       <a href={`${repoUrl}/blob/main/LICENSE`}>Licence</a>
       <a href={`${repoUrl}/issues`}>Report a problem</a>

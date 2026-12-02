@@ -670,4 +670,4 @@
 .cmp-more .nudge { transition: transform var(--spring-snappy-dur) var(--spring-snappy); }
 
 .foot-cmp { flex-basis: 100%; }
-.foot-cmp a[aria-current="page"] { color: var(--ink); }
+.foot-links a[aria-current="page"] { color: var(--ink); }

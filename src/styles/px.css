@@ -1,0 +1,16 @@
+/* Pixel illustrations: six inks mixed from the theme tokens, as on the server's account pages. */
+.px {
+  display: block; flex: none; height: auto;
+  --px-o: color-mix(in srgb, var(--ink) 92%, var(--bg-canvas));
+  --px-f: var(--bg-raised);
+  --px-s: color-mix(in srgb, var(--bg-raised) 90%, var(--ink));
+  --px-g: color-mix(in srgb, var(--bg-raised) 62%, var(--ink));
+  --px-w: color-mix(in srgb, var(--bg-canvas) 70%, var(--home-accent));
+  --px-W: color-mix(in srgb, var(--bg-canvas) 22%, var(--home-accent));
+}
+.px-o { fill: var(--px-o); } .px-f { fill: var(--px-f); } .px-s { fill: var(--px-s); } .px-g { fill: var(--px-g); }
+.px-w { fill: var(--px-w); } .px-W { fill: var(--px-W); }
+.px-r1 { fill: var(--r1); } .px-r2 { fill: var(--r2); } .px-r3 { fill: var(--r3); } .px-r4 { fill: var(--r4); }
+.px-md { width: 96px; }
+.px-sm { width: 72px; }
+.px-xs { width: 48px; }

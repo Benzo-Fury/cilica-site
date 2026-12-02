@@ -1,0 +1,49 @@
+---
+/** One docs page: its section's illustration, title and summary, the rendered Markdown, then the pages either side. */
+import type { GetStaticPaths } from "astro";
+import DocsLayout from "../../../components/docs/DocsLayout.astro";
+import Icon from "../../../components/Icon.astro";
+import { ORDER, place, href } from "../../../lib/docs/nav";
+import { page, PAGES } from "../../../lib/docs/content";
+import { render, px } from "../../../lib/docs/render";
+import { SITE, webPage } from "../../../lib/schema";
+
+export const getStaticPaths = (() => ORDER.map((id) => {
+  const [part, slug] = id.split("/");
+  return { params: { part, slug }, props: { id } };
+})) satisfies GetStaticPaths;
+
+interface Props { id: string }
+const { id } = Astro.props;
+const doc = page(id);
+const { section, group, prev, next } = place(id);
+const { html, toc } = render(doc.body);
+const url = `${SITE}${href(id)}`;
+const title = `${doc.title} | Cilica docs`;
+const crumbs = {
+  "@type": "BreadcrumbList",
+  "@id": `${url}#breadcrumb`,
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Cilica", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "Docs", item: `${SITE}/docs/` },
+    { "@type": "ListItem", position: 3, name: doc.title, item: url },
+  ],
+};
+---
+<DocsLayout title={title} description={doc.description} schema={[webPage({ url, name: title, description: doc.description, breadcrumb: true }), crumbs]} current={id} toc={toc}>
+  <article class="docs-page">
+    <header class="docs-head">
+      <Fragment set:html={px(section.art)} />
+      <div>
+        <nav class="docs-crumb" aria-label="Breadcrumb"><a href="/docs/">Docs</a><span>{section.name}</span>{group.label && <span>{group.label}</span>}</nav>
+        <h1>{doc.title}</h1>
+        <p>{doc.description}</p>
+      </div>
+    </header>
+    <div class="docs-prose" set:html={html} />
+    <nav class="docs-pn" aria-label="Previous and next page">
+      {prev && <a class="sq" href={href(prev)}><span>Previous</span><b><Icon name="ArrowLeft" class="i-xs" />{PAGES[prev].title}</b></a>}
+      {next && <a class="sq docs-pn-next" href={href(next)}><span>Next</span><b>{PAGES[next].title}<Icon name="ArrowRight" class="i-xs" /></b></a>}
+    </nav>
+  </article>
+</DocsLayout>

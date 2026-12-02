@@ -6,12 +6,14 @@ import { repoUrl } from "../lib/release";
 import type { Downloads } from "../islands/DownloadButton.tsx";
 interface Props { downloads: Downloads }
 const { downloads } = Astro.props;
-// On other pages the section links go back to the home page; Pricing is on every page.
+// On other pages the section links go back to the home page; Pricing is on every page but the docs.
 const home = Astro.url.pathname === "/";
+const docs = Astro.url.pathname.startsWith("/docs");
 const links = [
   { href: home ? "#cilica" : "/#cilica", label: "Features" },
   { href: home ? "#meetings" : "/#meetings", label: "Meetings" },
-  { href: "#download", label: "Pricing" },
+  { href: docs ? "/#download" : "#download", label: "Pricing" },
+  { href: "/docs/", label: "Docs" },
 ];
 ---
 <header class="nav" data-nav>
@@ -22,7 +24,7 @@ const links = [
     </a>
     <nav class="nav-links" aria-label="Sections" data-navlinks>
       <span class="nav-wash" aria-hidden="true"></span>
-      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      {links.map((l) => <a href={l.href} aria-current={l.href === "/docs/" && docs ? "page" : undefined}>{l.label}</a>)}
     </nav>
     <span class="nav-space"></span>
     <a class="btn btn-ghost btn-sm nav-gh" href={repoUrl}><GitHubLogo width={16} height={16} />GitHub</a>

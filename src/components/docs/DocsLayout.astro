@@ -1,0 +1,76 @@
+---
+/**
+ * The frame every docs page shares: the site's nav, the sidebar of sections on the left, the page
+ * in the middle, its headings on the right, then the site's footer on the ink ground. It sits on
+ * the first band's warm white like the top of every other page.
+ */
+import Base from "../../layouts/Base.astro";
+import Nav from "../Nav.astro";
+import Footer from "../Footer.astro";
+import { getRelease, downloadsFor } from "../../lib/release";
+import { SECTIONS, href } from "../../lib/docs/nav";
+import { PAGES } from "../../lib/docs/content";
+import { px, type TocEntry } from "../../lib/docs/render";
+import "../../styles/px.css";
+import "../../styles/docs.css";
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: Record<string, unknown>[];
+  /** The page being shown, or nothing on the docs home. */
+  current?: string;
+  toc?: TocEntry[];
+}
+const { title, description, schema = [], current, toc = [] } = Astro.props;
+const downloads = downloadsFor(await getRelease());
+---
+<Base title={title} description={description} schema={schema}>
+  <Nav downloads={downloads} />
+  <main id="top">
+    <section class="band band-1 docs">
+      <div class="wrap docs-shell" data-rail={toc.length > 1 ? "" : undefined}>
+        <aside class="docs-side" data-docs-side>
+          <button class="docs-menu sq" type="button" data-docs-menu aria-expanded="false">Browse the docs</button>
+          <div class="docs-side-in">
+            <input class="docs-find sq" type="search" placeholder="Find a page" aria-label="Find a page" data-docs-find />
+            <nav class="docs-tree" aria-label="Docs">
+              <a class="docs-top" href="/docs/" aria-current={current ? undefined : "page"}>Docs home</a>
+              {SECTIONS.map((s) => (
+                <details class="docs-sec" open={s.groups.some((g) => g.pages.includes(current ?? ""))} data-docs-sec>
+                  <summary><Fragment set:html={px(s.art)} /><span>{s.name}</span></summary>
+                  <div class="docs-sec-in">
+                    {s.groups.map((g) => (
+                      <div data-docs-group>
+                        {g.label && <p class="docs-grp">{g.label}</p>}
+                        {g.pages.map((id) => <a class="docs-link" href={href(id)} aria-current={id === current ? "page" : undefined} data-find={`${PAGES[id].title} ${PAGES[id].description}`.toLowerCase()}>{PAGES[id].title}</a>)}
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              ))}
+              <p class="docs-none" data-docs-none hidden>No page matches that.</p>
+            </nav>
+          </div>
+        </aside>
+        <div class="docs-main"><slot /></div>
+        {toc.length > 1 && (
+          <aside class="docs-rail" aria-label="On this page" data-docs-rail>
+            <p>On this page</p>
+            {toc.map((h) => <a href={`#${h.id}`}>{h.text}</a>)}
+          </aside>
+        )}
+      </div>
+    </section>
+    <section class="band band-6 docs-end">
+      <canvas class="seam" data-ridge-edge="r5" data-seed="4" aria-hidden="true"></canvas>
+      <Footer />
+    </section>
+  </main>
+</Base>
+<script>
+  import { startRidgelines } from "../../scripts/ridgeline";
+  import { startDocs } from "../../scripts/docs";
+  startRidgelines();
+  startDocs();
+</script>

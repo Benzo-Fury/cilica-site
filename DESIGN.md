@@ -258,7 +258,7 @@ Corners are the app's soft radii, multiplied by `--sq`, which is 1.45 where `cor
 The primary action. It detects the OS (userAgentData, then platform), and is server-rendered as macOS so hydration never shifts layout. The Apple, Windows and Linux marks swap on the bouncy spring, and the label crossfades on the smooth spring. A `cilica:os` event lets other controls pick the OS. On mobile it links to `#download` and explains that Cilica is a desktop app. The optional meta line gives platform terms and a mono file size from the release.
 
 ### Nav
-A fixed bar, 54px high, at most 1200px wide, inset 10px from the top. It is transparent at rest and becomes `glass-strong` after 12px of scroll. It holds the app icon and the word "Cilica", three section links (Features, Meetings, Pricing; 14px, ink-2), a fill-hover wash that slides under the hovered link on the snappy spring, a GitHub ghost button and a small Download.
+A fixed bar, 54px high, at most 1200px wide, inset 10px from the top. It is transparent at rest and becomes `glass-strong` after 12px of scroll. It holds the app icon and the word "Cilica", four links (Features, Meetings, Pricing, Docs; 14px, ink-2), a fill-hover wash that slides under the hovered link on the snappy spring, a GitHub ghost button and a small Download.
 
 ### App icon
 The brand mark is the app's own icon (`Logo.astro`, copied from `Cilica/apps/desktop/src-tauri/icons/source/icon.svg`): six ridges on a cream sky in a rounded square. It is used in the nav (28px), at Close (64px), in the footer (24px), as the favicon, the touch icon and in the OG card. It does not change in dark mode.
@@ -293,6 +293,15 @@ The springs are the app's own: snappy 0.2s / 0.15, smooth 0.3s / 0.1, bouncy 0.3
 
 ### Dithered ridgelines (signature art)
 These are drawn in `src/scripts/ridgeline.ts` as smooth filled curves at the device pixel ratio (capped at 2), with no dither. The hero sky has four ridge layers (haze, ridge 1, ridge 2, band 1 in front), with the horizon pinned 150px below the app window's top edge so nothing is drawn behind the words. There is no sun, cloud or star; the icon has none. Each seam draws the band above, then one icon ridge (r2, r3, r4, r5 going down the page), then this band in front. All colours are read from CSS tokens, so the art repaints on theme change.
+
+### Docs (`/docs/`)
+The docs are part of the site and use its tokens, bands and springs unchanged; nothing there has a colour or radius of its own. Pages are Markdown in `src/docs/<part>/<slug>.md`, ordered by `src/lib/docs/nav.ts` and rendered at build time by `src/lib/docs/render.ts`; styles are in `src/styles/docs.css`, the few click handlers in `src/scripts/docs.ts`.
+- **Home.** Steps down the bands like every page: the title and a four-step path on band 1, every page as a plain three-column index on band 2, self-hosting in its own row on band 3, then the ink footer. No cards (user, 2 Dec).
+- **A page.** Sits on band 1. A sticky sidebar on the left (264px): a filter field, then sections that fold, each with its 24px pixel illustration, with named groups inside and a 2px accent bar beside the current page. Self-hosting is one section among the others, not a separate mode. The page column is at most 720px. "On this page" is a sticky list on the right from 1180px up. Under 900px the sidebar folds behind one "Browse the docs" button. The header is the section's pixel illustration (84px), a breadcrumb, the title and its one-sentence summary; no path, word count or date.
+- **Plain Markdown, dressed.** A numbered list is a step rail (28px raised numerals joined by a hairline). A `bash` block is a terminal on island black in both themes, with grey lights and a Copy button; other code sits on sunken. `> **Note:**`, `> **Tip:**` and `> **Warning:**` are callouts with a pixel illustration (fill-hover, home-accent-soft, danger-soft). Tables are raised sheets with a fill-hover head. A closing "Related" list becomes link cards.
+- **Blocks** (`:::name`, syntax in `design/docs-draft/docs-components.md`): linked cards, two columns, a flow of nodes joined by dotted wires (a padlock where what travels is encrypted), Cilica's four safety tiers with small mocks of the real controls, an edit card that can be accepted or rejected, a transcript in the speaker colours, folding questions, the app's themes as swatches painted in each theme's own colours, and a swear jar. Every block is a raised sheet with the hairline and shadow-xs; signal colours keep their app meanings (blue only on the edit card's "Cilica suggests" dot and the reading bar).
+- **One theme.** The docs wear the site's light and dark only. The theme swatches on the Appearance page show the app's themes; they don't change the page.
+- **Nav.** "Docs" is the fourth nav link and is in the footer.
 
 ## Do's and Don'ts
 

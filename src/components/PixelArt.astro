@@ -1,0 +1,13 @@
+---
+/**
+ * One pixel illustration as inline SVG (see `lib/pixelArt.ts`). Decorative: the heading beside it
+ * says the same thing in words.
+ */
+import { art, type ArtName } from "../lib/pixelArt";
+interface Props { name: ArtName; class?: string }
+const { name, class: cls } = Astro.props;
+const a = art(name);
+---
+<svg class:list={["px", cls]} viewBox={`0 0 ${a.w} ${a.h}`} width={a.w * 3} height={a.h * 3} shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+  {a.paths.map((p) => <path class={`px-${p.ink}`} d={p.d} />)}
+</svg>
