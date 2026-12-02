@@ -1,0 +1,25 @@
+---
+/** The site footer: links, the theme toggle, the comparison pages and the privacy line. On the ink ground, so it wears the dark tokens. */
+import Logo from "./Logo.astro";
+import ThemeToggle from "../islands/ThemeToggle.tsx";
+import { GitHubLogo } from "../islands/os.tsx";
+import { repoUrl, releasesUrl } from "../lib/release";
+import { comparisons } from "../lib/compare";
+const analytics = Boolean(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
+---
+<footer class="foot" data-theme="dark">
+  <div class="wrap foot-in">
+    <a class="nav-brand" href="#top"><Logo size={24} />Cilica</a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href={repoUrl}><GitHubLogo width={14} height={14} />GitHub</a>
+      <a href={releasesUrl}>Changelog</a>
+      <a href={`${repoUrl}/blob/main/LICENSE`}>Licence</a>
+      <a href={`${repoUrl}/issues`}>Report a problem</a>
+    </nav>
+    <ThemeToggle client:idle />
+    <nav class="foot-links foot-cmp" aria-label="Compare">
+      {comparisons.map((c) => <a href={`/${c.slug}/`} aria-current={Astro.url.pathname === `/${c.slug}/` ? "page" : undefined}>{c.name}</a>)}
+    </nav>
+    <p class="foot-note">{analytics ? "This site sets no cookies and counts visits without identifying anyone." : "This site sets no cookies and doesn't track you."} © 2026 Cilica.</p>
+  </div>
+</footer>
