@@ -9,14 +9,14 @@ Bugs and feature requests for the desktop app go to GitHub. This page says where
 
 - Look for your symptom in [Troubleshooting](/docs/using/troubleshooting/).
 - Check you are on the latest version. Open Settings › General and click **Check for updates**.
-- Search the [existing issues](https://github.com/Benzo-Fury/cilica/issues) in case it is already known.
+- Search the [existing issues](https://github.com/CilicaApp/client/issues) in case it is already known.
 
 ## Report a bug or ask for a feature
 
 Open an issue on the app's repository:
 
 ```text
-https://github.com/Benzo-Fury/cilica/issues
+https://github.com/CilicaApp/client/issues
 ```
 
 You need a GitHub account. Bug reports and ideas are both welcome there.
@@ -48,14 +48,14 @@ When you report a problem from Windows or Linux, say exactly which system and de
 
 The app's issue tracker is for the app. For anything about your account on a server, such as sign-in, your plan, storage or an invitation, ask whoever runs that server. In Settings › Account and sync, the **Plan** group shows a **Support** button when the server's operator has set one.
 
-If you run a server yourself, see [self-hosting troubleshooting](/docs/self-hosting/troubleshooting/). The server has its own repository at [github.com/Benzo-Fury/cilica-server](https://github.com/Benzo-Fury/cilica-server).
+If you run a server yourself, see [self-hosting troubleshooting](/docs/self-hosting/troubleshooting/). The server has its own repository at [github.com/CilicaApp/server](https://github.com/CilicaApp/server).
 
 ## Release notes
 
 Every release is listed on the GitHub releases page:
 
 ```text
-https://github.com/Benzo-Fury/cilica/releases
+https://github.com/CilicaApp/client/releases
 ```
 
 Cilica updates itself from the same place. It checks shortly after it starts and then every six hours. With **Install updates automatically** on, which is the default, a new version downloads in the background and applies when Cilica restarts.
@@ -76,7 +76,7 @@ The same group shows **Your data**, the folder where Cilica keeps your notes. Yo
 - [Frequently asked questions](/docs/using/faq/)
 - [Privacy](/docs/using/privacy/)
 
-<!-- CHECK: confirm GitHub issues are enabled on https://github.com/Benzo-Fury/cilica and that it is the right place for feature requests too (no issue templates or discussion links exist in the repo) -->
+<!-- CHECK: confirm GitHub issues are enabled on https://github.com/CilicaApp/client and that it is the right place for feature requests too (no issue templates or discussion links exist in the repo) -->
 <!-- CHECK: the name of the program inside Cilica.app/Contents/MacOS/ is not given (not confirmed for a release build); add the exact command once known -->
 <!-- CHECK: whether release notes are written on each GitHub release (the releases page exists as the update source; the content of the notes is not confirmed) -->
 <!-- CHECK: no security contact or private reporting route was found in the repo; the page does not mention one -->

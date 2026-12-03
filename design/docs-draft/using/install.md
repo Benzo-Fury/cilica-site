@@ -19,7 +19,7 @@ On-device transcription needs a speech model, which you download during setup. T
 
 ## Download
 
-Get the installer for your platform from the latest release on GitHub: <https://github.com/Benzo-Fury/cilica/releases/latest>.
+Get the installer for your platform from the latest release on GitHub: <https://github.com/CilicaApp/client/releases/latest>.
 
 Cilica is distributed directly, not through an app store.
 
@@ -154,7 +154,7 @@ If an update fails with a message that its signature did not match, do not retry
 - [Record a meeting](/docs/using/record-a-meeting/)
 - [Troubleshooting](/docs/using/troubleshooting/)
 
-<!-- CHECK: Download link. The page points to https://github.com/Benzo-Fury/cilica/releases/latest (derived from the updater endpoint). Confirm this is where people should download from, or replace with a cilica.si download page. -->
+<!-- CHECK: Download link. The page points to https://github.com/CilicaApp/client/releases/latest (derived from the updater endpoint). Confirm this is where people should download from, or replace with a cilica.si download page. -->
 <!-- CHECK: Exact asset names for the macOS .dmg and the Linux AppImage and .deb are not stated; only the Windows file name is confirmed. -->
 <!-- CHECK: Windows minimum version. The bundle sets none; docs/spec.md says "Windows 10/11". The page says only "64-bit (x64) Windows". -->
 <!-- CHECK: Windows release signing is optional (docs/releasing.md). If releases ship unsigned, add a SmartScreen note ("More info", then "Run anyway"). Left out for now. -->

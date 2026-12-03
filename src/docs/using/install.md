@@ -19,7 +19,7 @@ On-device transcription needs a speech model, which you download during setup. T
 
 ## Download
 
-Get the installer for your platform from the latest release on GitHub: <https://github.com/Benzo-Fury/cilica/releases/latest>.
+Get the installer for your platform from the latest release on GitHub: <https://github.com/CilicaApp/client/releases/latest>.
 
 Cilica is distributed directly, not through an app store.
 

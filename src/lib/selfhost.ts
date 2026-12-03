@@ -5,7 +5,7 @@
 import type { ArtName } from "./pixelArt";
 
 /** Where the server's source and licence are published. */
-export const serverRepoUrl = "https://github.com/Benzo-Fury/cilica-server";
+export const serverRepoUrl = "https://github.com/CilicaApp/server";
 export const licenceUrl = `${serverRepoUrl}/blob/main/LICENSE.md`;
 /** The first page of the self-hosting docs. */
 export const guideUrl = "/docs/self-hosting/quick-start/";

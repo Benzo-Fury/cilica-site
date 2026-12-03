@@ -14,7 +14,7 @@ You need [Bun](https://bun.sh) and Git on the machine you build on. The binary i
 1. Clone the server repository and go into it.
 
    ```bash
-   git clone https://github.com/Benzo-Fury/cilica-server.git
+   git clone https://github.com/CilicaApp/server.git
    cd cilica-server
    ```
 

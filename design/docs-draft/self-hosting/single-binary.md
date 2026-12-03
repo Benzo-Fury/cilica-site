@@ -14,7 +14,7 @@ You need [Bun](https://bun.sh) and Git on the machine you build on. The binary i
 1. Clone the server repository and go into it.
 
    ```bash
-   git clone https://github.com/Benzo-Fury/cilica-server.git
+   git clone https://github.com/CilicaApp/server.git
    cd cilica-server
    ```
 
@@ -161,7 +161,7 @@ The setup link is in the journal output.
 
 <!-- CHECK: the systemd unit and environment file are untested examples. Run them on a clean machine before publishing. -->
 <!-- CHECK: no minimum Bun version is stated because none is verified. The Docker build uses oven/bun:1.4. -->
-<!-- CHECK: the clone URL assumes the server repo is public at github.com/Benzo-Fury/cilica-server. -->
+<!-- CHECK: the clone URL assumes the server repo is public at github.com/CilicaApp/server. -->
 <!-- CHECK: whether the compiled binary also loads a `.env` file from its working folder is not confirmed, so the page uses exported variables and systemd's EnvironmentFile only. -->
 <!-- CHECK: "`setup-code` needs the same environment variables" and "`keygen` and `healthcheck` do not" are read from src/main.ts (healthcheck reads only CILICA_PORT). Confirm by running. -->
 <!-- CHECK: TimeoutStopSec=45 is chosen from the 30 seconds jobs get on shutdown (inventory section 10). Confirm the figure is enough. -->

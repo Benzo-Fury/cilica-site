@@ -171,7 +171,7 @@ The server never phones home. It sends no usage data, has no licence server to c
 
 ## The formats
 
-The exact constructions, key types, byte layouts and test vectors are in [`docs/sync/crypto.md`](https://github.com/Benzo-Fury/cilica/blob/main/docs/sync/crypto.md) in the app repository. In brief: XChaCha20-Poly1305 for content, a chunked stream of the same for files, HPKE (X25519, HKDF-SHA256, ChaCha20-Poly1305) for wrapping keys, Ed25519 for signatures and HKDF-SHA256 for deriving keys. The same Rust code runs in the desktop app, the web editor (as WebAssembly) and the task runner.
+The exact constructions, key types, byte layouts and test vectors are in [`docs/sync/crypto.md`](https://github.com/CilicaApp/client/blob/main/docs/sync/crypto.md) in the app repository. In brief: XChaCha20-Poly1305 for content, a chunked stream of the same for files, HPKE (X25519, HKDF-SHA256, ChaCha20-Poly1305) for wrapping keys, Ed25519 for signatures and HKDF-SHA256 for deriving keys. The same Rust code runs in the desktop app, the web editor (as WebAssembly) and the task runner.
 
 ## Related
 
@@ -180,7 +180,7 @@ The exact constructions, key types, byte layouts and test vectors are in [`docs/
 - [Privacy](/docs/using/privacy/)
 - [Encryption and unlocking](/docs/using/encryption-and-unlocking/)
 
-<!-- CHECK: The link to crypto.md assumes the app repo's default branch is `main` and the file is public at that path (https://github.com/Benzo-Fury/cilica/blob/main/docs/sync/crypto.md). -->
+<!-- CHECK: The link to crypto.md assumes the app repo's default branch is `main` and the file is public at that path (https://github.com/CilicaApp/client/blob/main/docs/sync/crypto.md). -->
 <!-- CHECK: "The web editor … A hostile server could deliver different code" is my own (standard) caveat about server-delivered web code; it is not in the inventory. Confirm you want it published, and its wording. -->
 <!-- CHECK: "Refuse service, delete data, or hold back changes" and "Show a device an older version (replay)" expand the inventory's "can withhold or replay, not forge" (plan §6). Confirm what replay protection clients have, if any, so the claim is neither over- nor understated. -->
 <!-- CHECK: "audited pure-Rust crates" (crypto.md wording) is deliberately not repeated: which crates have had which audits isn't verified. -->

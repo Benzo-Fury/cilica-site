@@ -16,10 +16,10 @@ The web editor build does more than its name says. Shared links, passkey unlock 
 
 ## Get the app repository
 
-Both parts need a checkout of the [app repository](https://github.com/Benzo-Fury/cilica). The commands on this page assume it sits beside the server checkout, in a folder named `Cilica`.
+Both parts need a checkout of the [app repository](https://github.com/CilicaApp/client). The commands on this page assume it sits beside the server checkout, in a folder named `Cilica`.
 
 ```bash
-git clone https://github.com/Benzo-Fury/cilica.git Cilica
+git clone https://github.com/CilicaApp/client.git Cilica
 ```
 
 Your folders then look like this:

@@ -22,7 +22,7 @@ The desktop app is open source under the GNU AGPL v3. You can use it, change it 
 
 The server, which provides sync and team features, is not open source. It is source-available under the Cilica Server License: free for individuals, non-profits and organisations of up to 10 people, with a commercial licence for larger organisations. See the [server licence](/docs/self-hosting/licence/).
 
-The app's code is at [github.com/Benzo-Fury/cilica](https://github.com/Benzo-Fury/cilica).
+The app's code is at [github.com/CilicaApp/client](https://github.com/CilicaApp/client).
 
 ### Does it work offline?
 

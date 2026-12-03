@@ -171,7 +171,7 @@ The server never phones home. It sends no usage data, has no licence server to c
 
 ## The formats
 
-The exact constructions, key types, byte layouts and test vectors are in [`docs/sync/crypto.md`](https://github.com/Benzo-Fury/cilica/blob/main/docs/sync/crypto.md) in the app repository. In brief: XChaCha20-Poly1305 for content, a chunked stream of the same for files, HPKE (X25519, HKDF-SHA256, ChaCha20-Poly1305) for wrapping keys, Ed25519 for signatures and HKDF-SHA256 for deriving keys. The same Rust code runs in the desktop app, the web editor (as WebAssembly) and the task runner.
+The exact constructions, key types, byte layouts and test vectors are in [`docs/sync/crypto.md`](https://github.com/CilicaApp/client/blob/main/docs/sync/crypto.md) in the app repository. In brief: XChaCha20-Poly1305 for content, a chunked stream of the same for files, HPKE (X25519, HKDF-SHA256, ChaCha20-Poly1305) for wrapping keys, Ed25519 for signatures and HKDF-SHA256 for deriving keys. The same Rust code runs in the desktop app, the web editor (as WebAssembly) and the task runner.
 
 ## Related
 

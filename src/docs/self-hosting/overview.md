@@ -43,7 +43,7 @@ Everything except sync is optional. Some features need extra setup, which the pa
 | Web editor build | No | Built from the app's repository. Powers `/app`, shared links, passkey unlock and starting over. |
 | Task runner | No | A second program, `cilica-task-runner`, built from the app's repository. Runs remote scheduled tasks. |
 
-There are no published Docker images or binaries of the server. Every install builds from a checkout of the [server repository](https://github.com/Benzo-Fury/cilica-server).
+There are no published Docker images or binaries of the server. Every install builds from a checkout of the [server repository](https://github.com/CilicaApp/server).
 
 ## What the server can and cannot see
 

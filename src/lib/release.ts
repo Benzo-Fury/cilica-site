@@ -1,6 +1,6 @@
 /** Latest Cilica release, read from GitHub at build time so the download buttons and sizes stay true. */
 
-export const REPO = "Benzo-Fury/cilica";
+export const REPO = "CilicaApp/client";
 export const repoUrl = `https://github.com/${REPO}`;
 export const releasesUrl = `${repoUrl}/releases`;
 

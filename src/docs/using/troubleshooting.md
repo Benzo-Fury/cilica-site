@@ -243,7 +243,7 @@ If you run the server, see [self-hosting troubleshooting](/docs/self-hosting/tro
 | --- | --- |
 | "Cilica could not reach GitHub. Check your connection and try again." | Check your connection. |
 | "The latest release is still being published. Try again in a few minutes." | Wait a few minutes. |
-| "The update's signature did not match, so it was not installed. Download it from GitHub instead." | Download the latest version from the [releases page](https://github.com/Benzo-Fury/cilica/releases). |
+| "The update's signature did not match, so it was not installed. Download it from GitHub instead." | Download the latest version from the [releases page](https://github.com/CilicaApp/client/releases). |
 | "Cilica could not replace itself. Check it is in Applications and you can write there, then try again." | Move Cilica to your Applications folder. |
 
 ## Windows and Linux

@@ -11,7 +11,7 @@ You are writing public documentation pages for cilica.si/docs as Markdown files.
 - Notes are stored in a local SQLite database with Markdown export; do not say notes are plain files on disk.
 - Be plain about the three opt-in features where content passes through a server in the clear (the server's AI gateway, cloud transcription through the server, tasks run on the server). Never write "the server can never read your notes" without that exception.
 - The assistant is called "Cilica". Do not call it "AI" or "the AI" (the Settings section named "AI" keeps its real name).
-- Server repo URL to use: https://github.com/Benzo-Fury/cilica-server . App repo: https://github.com/Benzo-Fury/cilica . There are no published Docker images or binaries of the server: installs build from a checkout.
+- Server repo URL to use: https://github.com/CilicaApp/server . App repo: https://github.com/CilicaApp/client . There are no published Docker images or binaries of the server: installs build from a checkout.
 
 ## Voice
 - British English (organisation, colour, licence as a noun). Sentence case for every heading. Second person ("you"). Plain verbs. Short sentences.

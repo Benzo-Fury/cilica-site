@@ -14,7 +14,7 @@ You need Docker with Compose, Git, and a host name for the server such as `notes
 1. Clone the server repository and go into it.
 
    ```bash
-   git clone https://github.com/Benzo-Fury/cilica-server.git
+   git clone https://github.com/CilicaApp/server.git
    cd cilica-server
    ```
 
@@ -111,7 +111,7 @@ The server is published only on `127.0.0.1`, so nothing outside the machine can 
 - [Backup and restore](/docs/self-hosting/backup-and-restore/)
 
 <!-- CHECK: volume permissions. The image runs as the distroless `nonroot` user (uid 65532) and nothing chowns `/data`. A fresh named `blobs` volume may be root-owned, so the first file upload could fail. Test on a clean host before publishing, and add a fix step if needed. -->
-<!-- CHECK: the clone URL assumes the server repo is public at github.com/Benzo-Fury/cilica-server. The local checkout has no git remote. -->
+<!-- CHECK: the clone URL assumes the server repo is public at github.com/CilicaApp/server. The local checkout has no git remote. -->
 <!-- CHECK: "use letters and numbers only" for POSTGRES_PASSWORD is inferred from compose.yaml, which places the password inside a postgres:// URL without encoding. Confirm. -->
 <!-- CHECK: step 4 runs `keygen` through Compose while CILICA_MASTER_KEY is still empty. `keygen` does not load the configuration (src/main.ts), so this should work, but run it once on a fresh checkout. -->
 <!-- CHECK: the setup link uses CILICA_PUBLIC_URL, so it opens only once the reverse proxy is up. The page orders the steps that way. Confirm the flow end to end. -->

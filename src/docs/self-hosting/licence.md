@@ -5,7 +5,7 @@ description: "The Cilica Server License in plain terms, covering who can run the
 
 The Cilica server is source-available under the Cilica Server License 1.0.0. You can read the code, run it and change it, but the licence limits who may use it for free, so it is not open source.
 
-This page is a summary. The [licence text in the server repository](https://github.com/Benzo-Fury/cilica-server/blob/main/LICENSE.md) is what counts. If the two disagree, the licence text wins.
+This page is a summary. The [licence text in the server repository](https://github.com/CilicaApp/server/blob/main/LICENSE.md) is what counts. If the two disagree, the licence text wins.
 
 > **Note:** The desktop app has a different licence. It is open source under the AGPL-3.0, and free for everyone, companies of any size included. This page is about the server only.
 
@@ -37,7 +37,7 @@ If your company was covered as a small organisation and grows past 10 people, yo
 
 ## Who pays
 
-An organisation whose use is not covered above needs a separate commercial licence. The [Cilica Commercial License](https://github.com/Benzo-Fury/cilica/blob/main/licenses/COMMERCIAL-LICENSE.md) covers self-hosting for organisations over the limit. The other option is to use Cilica's own hosted service on a team plan, where Cilica runs the server for you.
+An organisation whose use is not covered above needs a separate commercial licence. The [Cilica Commercial License](https://github.com/CilicaApp/client/blob/main/licenses/COMMERCIAL-LICENSE.md) covers self-hosting for organisations over the limit. The other option is to use Cilica's own hosted service on a team plan, where Cilica runs the server for you.
 
 ## What is not allowed
 
@@ -46,7 +46,7 @@ These apply to everyone, whatever their size, and whether or not money changes h
 - **Running it as a service for others.** You may not run the server, or a changed version of it, so that third parties use its features over a network as a hosted or managed service. That includes offering sync, storage, accounts or team management for Cilica to other people or organisations. Running it for your own company, or for your household and people you know personally, is not this.
 - **Charging for it.** You may not charge anyone for a copy of the software, or for changes or new works based on it.
 - **Getting round a licence key check.** The licence says some features may check for a licence key. You may not remove, alter, bypass or disable such a check.
-- **Using the name or logo.** The licence gives no rights in the name "Cilica" or the Cilica logo. Those are covered by the [trademark policy](https://github.com/Benzo-Fury/cilica/blob/main/TRADEMARKS.md).
+- **Using the name or logo.** The licence gives no rights in the name "Cilica" or the Cilica logo. Those are covered by the [trademark policy](https://github.com/CilicaApp/client/blob/main/TRADEMARKS.md).
 
 ## What you may do with the source
 
@@ -68,7 +68,7 @@ When you give anyone a copy of any part of the software, they must also get the 
 
 ## If you are not sure
 
-Read the [licence text](https://github.com/Benzo-Fury/cilica-server/blob/main/LICENSE.md). It is short, and its Definitions section says exactly what "your company", "affiliates" and "use" mean. If your case is still unclear, ask before you rely on the server for work.
+Read the [licence text](https://github.com/CilicaApp/server/blob/main/LICENSE.md). It is short, and its Definitions section says exactly what "your company", "affiliates" and "use" mean. If your case is still unclear, ask before you rely on the server for work.
 
 ## Related
 

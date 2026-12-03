@@ -26,7 +26,7 @@ We have not load-tested the server, so this page gives no sizing figures. Start 
 
 ## Docker or Bun
 
-There are no published Docker images or binaries. You build the server from a checkout of the [server repository](https://github.com/Benzo-Fury/cilica-server), in one of two ways:
+There are no published Docker images or binaries. You build the server from a checkout of the [server repository](https://github.com/CilicaApp/server), in one of two ways:
 
 - **Docker.** The repository's `Dockerfile` builds the server inside the `oven/bun:1.4` image, so you do not need Bun on the host. See [Quick start with Docker Compose](/docs/self-hosting/quick-start/).
 - **Bun.** `bun run build` produces one self-contained binary for the machine you build on. The machine that runs the binary does not need Bun. See [Run the single binary](/docs/self-hosting/single-binary/).
@@ -80,7 +80,7 @@ Providers on a private network, such as Ollama on the same machine, are allowed 
 
 ## For the optional parts
 
-The web editor and the task runner are built from the [app repository](https://github.com/Benzo-Fury/cilica), not the server repository. You need a checkout of it, plus:
+The web editor and the task runner are built from the [app repository](https://github.com/CilicaApp/client), not the server repository. You need a checkout of it, plus:
 
 | Part | To build it you need |
 | --- | --- |

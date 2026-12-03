@@ -14,7 +14,7 @@ You need Docker with Compose, Git, and a host name for the server such as `notes
 1. Clone the server repository and go into it.
 
    ```bash
-   git clone https://github.com/Benzo-Fury/cilica-server.git
+   git clone https://github.com/CilicaApp/server.git
    cd cilica-server
    ```
 

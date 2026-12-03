@@ -202,7 +202,7 @@ Or set `CILICA_MIGRATE_ON_START=true` (the default) and restart. See [Upgrade th
 
 ## Report a problem
 
-If none of this helps, open an issue in the server's repository: [github.com/Benzo-Fury/cilica-server/issues](https://github.com/Benzo-Fury/cilica-server/issues).
+If none of this helps, open an issue in the server's repository: [github.com/CilicaApp/server/issues](https://github.com/CilicaApp/server/issues).
 
 Include the server version from the **System** page, how you installed it (Docker Compose, single binary or source), and the log lines around the problem. Logs are redacted, but read them before you post, and never include your `.env` file or `CILICA_MASTER_KEY`.
 

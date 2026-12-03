@@ -202,7 +202,7 @@ Or set `CILICA_MIGRATE_ON_START=true` (the default) and restart. See [Upgrade th
 
 ## Report a problem
 
-If none of this helps, open an issue in the server's repository: [github.com/Benzo-Fury/cilica-server/issues](https://github.com/Benzo-Fury/cilica-server/issues).
+If none of this helps, open an issue in the server's repository: [github.com/CilicaApp/server/issues](https://github.com/CilicaApp/server/issues).
 
 Include the server version from the **System** page, how you installed it (Docker Compose, single binary or source), and the log lines around the problem. Logs are redacted, but read them before you post, and never include your `.env` file or `CILICA_MASTER_KEY`.
 
@@ -229,4 +229,4 @@ For problems in the app itself, see [Troubleshooting](/docs/using/troubleshootin
 <!-- CHECK: 429 section: "10 attempts a minute per address" is Better Auth's `/sign-in/*` limit from the inventory; "restart it" assumes config is only read at start (true for src/config.ts). "Check the result on People: an account's sessions should show the person's own address" assumes the sessions list shows IP addresses in the dashboard. -->
 <!-- CHECK: Docker Compose error text "set POSTGRES_PASSWORD in .env" comes from the `${POSTGRES_PASSWORD:?…}` in compose.yaml; exact Compose output wording varies. -->
 <!-- CHECK: Not included for lack of a grounded fix: uploads failing on a fresh Docker volume because the nonroot user can't create /data/blobs (UNVERIFIED risk); usage_event default-partition failure; Ollama at localhost inside Docker (belongs on the providers page). -->
-<!-- CHECK: The issues URL assumes issues are enabled on https://github.com/Benzo-Fury/cilica-server. -->
+<!-- CHECK: The issues URL assumes issues are enabled on https://github.com/CilicaApp/server. -->

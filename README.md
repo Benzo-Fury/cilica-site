@@ -1,6 +1,6 @@
 # cilica.si
 
-The landing page for [Cilica](https://github.com/Benzo-Fury/cilica), a private, local-first notes app. Live at [cilica.si](https://cilica.si).
+The landing page for [Cilica](https://github.com/CilicaApp/client), a private, local-first notes app. Live at [cilica.si](https://cilica.si).
 
 Built with [Astro](https://astro.build) (static output) and React islands.
 
