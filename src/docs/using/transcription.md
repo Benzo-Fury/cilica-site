@@ -111,7 +111,7 @@ When you stop, Cilica transcribes the whole recording again, carefully. It catch
 
 - The second pass always uses **Large v3 Turbo**, whichever model wrote the live lines. If that model is not downloaded, the live transcript is kept as it is and the page offers a **Download** button.
 - It keeps who said what from the live transcript.
-- If the second pass comes back with far fewer words than the live transcript for one side of the call, Cilica keeps the live text for that side.
+- If the second pass comes back with fewer than half the words of the live transcript for one side of the call, Cilica keeps the live text for that side.
 
 The setting is **Improve the transcript when the meeting ends**, under **After the meeting**. It is on by default.
 
@@ -129,7 +129,7 @@ Your choice is passed to whichever engine you use. Cloud services differ in the 
 
 These follow from how Cilica works.
 
-- **Use the largest model your computer handles.** Larger models are more accurate and slower. If the live transcript falls behind, step down a model and leave the second pass on to recover the detail afterwards.
+- **Use the largest model your computer handles.** Larger models are more accurate and slower. If the live transcript falls behind, step down a model and leave the second pass on to recover the detail afterwards. The second pass still uses Large v3 Turbo, so on a slower computer it takes longer after the meeting.
 - **Keep the second pass on.** It is where most corrections come from when you transcribe on your computer.
 - **Check the microphone before an important call.** **Settings › Recording › Input** shows which microphone Cilica hears. If a transcript says nobody spoke, the wrong microphone was chosen or Cilica could not hear the call audio.
 - **Allow system audio.** Without it, Cilica hears only you. Look for the **Recording your microphone only** notification.
@@ -142,7 +142,7 @@ These follow from how Cilica works.
 | What you see | What it means |
 | --- | --- |
 | **Live transcript is off** | The engine could not load. The audio is still recorded. |
-| **Live transcript stopped** | A cloud service's key or the network failed. Click **Open settings** to check the key. The audio is still recorded. |
+| **Live transcript stopped** | A cloud service's key or the network failed. Click **Open settings** to check the key. The audio is still recorded, but the part of the meeting the service missed is not transcribed later, because there is no second pass with a cloud service. |
 | **Transcription is struggling** | The engine failed several times. Some of the meeting may be missing from the live transcript. |
 
 A recording that was interrupted by a crash or a quit is finished with the model on your computer, never with a cloud service.

@@ -43,20 +43,22 @@ Each person chooses in the app whether to use the server for these. Notes that a
 ### Add the provider
 
 1. In the dashboard, open Services, then the AI section.
-2. Under **AI providers**, select **Add a provider**.
+2. Under **Providers**, select **Add a provider**.
 3. Choose the **Service** and give it a **Name**.
 4. Fill in **Address** if the kind needs one.
 5. Paste the **API key**. It is encrypted at rest and never shown again after saving. The list shows only its last four characters.
-6. Save. The dashboard may ask you to confirm it is you first.
+6. Select **Add provider**.
 7. Open the provider's menu and choose **Test connection**.
 
-> **Note:** If the server runs in Docker, `localhost` means the container, not the machine. For Ollama on the same machine, enter an address the container can reach, such as the host's address on the Docker network, ending in `/v1`.
+To change the key later, choose **Replace key…** from the provider's menu. Replacing a key and removing a provider are destructive actions, so the dashboard asks you to confirm it is you if you signed in more than 5 minutes ago.
+
+> **Note:** If the server runs in Docker, `localhost` means the server's container, not the machine. For Ollama on the same machine, enter an address the container can reach, ending in `/v1`, and make sure Ollama listens on that address and not only on `127.0.0.1`. The host's address as seen from a container differs between Docker Desktop and Docker on Linux, so check it in Docker's documentation for your system.
 
 ### Offer a model
 
 A provider does nothing until you offer at least one model through it.
 
-1. Under **AI models**, select **Offer a model**.
+1. Under **Models**, select **Offer a model**.
 2. Fill in the fields.
 
    | Field | What to enter |
@@ -65,14 +67,16 @@ A provider does nothing until you offer at least one model through it.
    | ID apps send | The model's public name on your server. It cannot change later. Use letters, numbers, dots, colons, slashes and hyphens. |
    | Upstream model | What the provider calls the model. |
    | Display name | The name people see in the app. |
-   | Input credits per million tokens | The price of input, in credits. |
-   | Output credits per million tokens | The price of output, in credits. |
+   | Input credits per million tokens | The price of input, in whole credits. |
+   | Output credits per million tokens | The price of output, in whole credits. |
    | Context window | In tokens. Leave empty if unknown. |
    | Order | Lower numbers are listed first. |
 
 3. Save.
 
-The app lists a model only when the model is on, its provider is on, and the provider has the key it needs. Changes reach the app within a few seconds.
+The app lists a model only when the model is on, its provider is on, and the provider has the key it needs.
+
+Every node of the server uses a change within 5 seconds. The app's list of models updates the next time it asks the server about the account: when it starts, when someone opens its Cilica settings or Account page, or when their plan changes.
 
 ### Credits
 
@@ -139,13 +143,13 @@ Live streams use a WebSocket through the server, so your reverse proxy must pass
    | Service | The kind of provider. |
    | Name | The name shown to people. The app uses it when it asks for consent to send audio. |
    | Address | Only if the kind needs one, or you use a non-standard address. |
-   | Model | Leave empty to use the service's default. Required for an OpenAI-compatible service. |
+   | Model | Leave empty to use the service's default (for OpenAI, `gpt-transcribe`). Required for an OpenAI-compatible service. |
    | API key | Encrypted at rest and never shown again after saving. |
    | Credits per hour | Recorded with usage for billing. Leave empty to record none. |
    | Streams at once | A cap on open streams across the server. Keep it below the provider's own limit. Leave empty for no cap. |
    | On | Whether the provider is in use. |
 
-4. Save, then choose **Test connection** from the provider's menu.
+4. Select **Add provider**, then choose **Test connection** from the provider's menu.
 
 ### One default
 

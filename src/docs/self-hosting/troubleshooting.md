@@ -52,7 +52,7 @@ If the command answers "This server already has an owner, so there's nothing to 
 
 ## The app says the address isn't a Cilica server
 
-When you enter a server address, the app reads `/.well-known/cilica` from it. This message means the app reached something at that address, but didn't get a Cilica server's description back.
+When you enter a server address, the app reads `/.well-known/cilica` from it. If it says "notes.example.com doesn't look like a Cilica server. Check the address with whoever runs it.", the app reached something at that address, but didn't get a Cilica server's description back.
 
 **Causes:**
 
@@ -79,7 +79,9 @@ If the app can't reach the address at all, check DNS, your firewall and the TLS 
 
 **Cause 2: the provider refuses the message.** A missing or unverified From address is the usual reason.
 
-**Fix:** open **Activity**, tab **Jobs**, and look at the failed jobs. Each shows its last error. Correct the setting, then retry the job.
+**Fix:** the server retries a refused email several times over a few minutes before it gives up. Then open **Activity**, tab **Jobs**, and look at the failed jobs. Each shows its last error. Correct the setting, then retry the job. A sign-in link in the retried email may have expired, since links last 10 minutes, so the person may need to ask for a new one.
+
+If you haven't set a From address, the server sends from `<server name> <no-reply@localhost>`. Set **From address** in the same section to an address your provider accepts.
 
 **Cause 3: no node runs the `worker` role.** Email is sent by background jobs on worker nodes.
 
@@ -91,9 +93,9 @@ Until email works, only the owner can sign in: accounts an admin creates get a s
 
 ### Passkeys stopped working after the address changed
 
-**Cause:** a passkey belongs to the host name in `CILICA_PUBLIC_URL`. A passkey made on `notes.example.com` doesn't work on `cilica.example.com`.
+**Cause:** a passkey belongs to the host name in `CILICA_PUBLIC_URL`. A passkey made on `notes.example.com` doesn't work on `cilica.example.com`. That covers passkeys used to sign in and passkeys used to unlock notes in the web editor.
 
-**Fix:** go back to the old host name. If the change is permanent, people sign in another way (password or emailed link) and add a new passkey.
+**Fix:** go back to the old host name. If the change is permanent, people sign in another way (password or emailed link), unlock their notes with another device or their recovery key, and then add a new passkey.
 
 ### Passkeys don't work in the dashboard on its own port
 
@@ -115,6 +117,12 @@ Other proxies have similar limits. With S3 storage, files go straight to the buc
 
 If uploads are refused with `507` and the code `storage_full`, the cause is different: the account has reached its plan's storage quota. See [Sign-up and plans](/docs/self-hosting/sign-up-and-plans/).
 
+## Files don't open in the web editor with S3 storage
+
+**Cause:** the web editor downloads files straight from the bucket inside the browser, and the browser blocks the download unless the bucket allows it. The desktop app is not affected.
+
+**Fix:** add a CORS rule to the bucket that allows `GET` requests from your server's public address, such as `https://notes.example.com`. How you add one depends on your storage provider.
+
 ## Live updates don't arrive
 
 Edits still sync, but other devices only see them after a delay, and presence in shared notes is missing.
@@ -129,7 +137,7 @@ proxy_set_header Upgrade $http_upgrade;
 proxy_set_header Connection "upgrade";
 ```
 
-Also make sure the proxy doesn't close quiet connections early. The server itself closes a live connection after 120 seconds without traffic, so a proxy timeout below that cuts connections first.
+Also make sure the proxy doesn't close quiet connections early. The server itself closes a live connection after 120 seconds without traffic, so a proxy timeout below that cuts connections first. nginx's default is 60 seconds: set `proxy_read_timeout` and `proxy_send_timeout` as on the [Reverse proxy](/docs/self-hosting/reverse-proxy/) page.
 
 **Cause 2: several nodes without Valkey.** Without `VALKEY_URL`, a node can only tell the devices connected to it. Devices on other nodes hear nothing until their next sync.
 
@@ -137,15 +145,15 @@ Also make sure the proxy doesn't close quiet connections early. The server itsel
 
 **Cause 3: no node runs the `realtime` role,** or the load balancer sends the WebSocket paths to nodes without it.
 
-**Fix:** check `CILICA_ROLES` on the nodes that receive those paths.
+**Fix:** check `CILICA_ROLES` on the nodes that receive those paths. A node without `realtime` answers a WebSocket upgrade with `404`, which you can see in your load balancer's log.
 
 ## /app says the web editor isn't available
 
 ### "…but the server doesn't have it installed"
 
-**Cause:** the web editor is turned on, but the server has no web editor build to serve. The build is made in the Cilica app repository and isn't part of the server by default.
+**Cause:** the web editor is turned on, but the server has no web editor build to serve. A build of the server embeds the web editor only when the repository pins a release of it in `web-editor.lock.json`, or when you give it a build of your own. The log line `web editor build` at start says what this server has.
 
-**Fix:** build the web editor and give it to the server: with `CILICA_WEB_EDITOR_DIR`, inside the single binary, or in the Docker image. See [Optional parts](/docs/self-hosting/optional-parts/).
+**Fix:** give the server a web editor build: with `CILICA_WEB_EDITOR_DIR`, inside the single binary, or in the Docker image. See [Optional parts](/docs/self-hosting/optional-parts/).
 
 ### "…has the web editor turned off"
 
@@ -153,7 +161,7 @@ Also make sure the proxy doesn't close quiet connections early. The server itsel
 
 ### "Your plan doesn't include the web editor"
 
-**Fix:** give the account a plan with the web editor on **People** or **Plans**.
+**Fix:** either give the account a plan that includes the web editor (**People**, open the account, **Give a plan or add-on**), or turn on **Web editor** in the plan the account already has (**Plans**).
 
 ## Remote tasks aren't offered
 
@@ -161,10 +169,10 @@ The app only offers to run a task on the server when the server says it can. All
 
 | Requirement | Where to check |
 | --- | --- |
-| Remote tasks are turned on. | **Services**, section **Remote tasks**. |
-| The task runner is installed and working on a node with the `tasks` role. | **Services**, section **Remote tasks**, task runner health. The server looks for `cilica-task-runner` next to its own binary, or at `CILICA_TASK_RUNNER`. |
+| Remote tasks are turned on. | **Services**, section **Remote tasks**, **Run tasks on this server**. |
+| The task runner is installed and working on a node with the `tasks` role. | **Services**, section **Remote tasks**, the **Task-runner nodes** list. The server looks for `cilica-task-runner` next to its own binary, or at `CILICA_TASK_RUNNER`. |
 | A task runner node has reported in during the last 3 minutes. | The same place. |
-| An AI provider with at least one model is set up. | **Services**, AI providers and models. |
+| An AI provider with at least one model is set up. | **Services**, section **AI**. |
 | The person's plan includes both remote tasks and AI. | **People**, the account's plan. |
 
 If the runner's health says it speaks a different job protocol from the server, the runner and the server were built from versions that don't match. Rebuild the runner from the app version that goes with your server. See [Optional parts](/docs/self-hosting/optional-parts/).

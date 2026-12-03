@@ -23,10 +23,10 @@ You can also:
 
 - Choose **Start or stop recording** in the command palette.
 - Click Cilica's icon in the menu bar or system tray and choose **Start recording**.
-- Click **Record** on the notification Cilica shows when it notices a meeting.
+- Click **Record** on the notification Cilica shows in its window when it notices a meeting.
 - Open an existing note, switch to its **Transcript** panel and click **Record into this note**.
 
-Cilica creates a meeting note named after the app and the time, such as "Zoom meeting · 14:05", and opens it on the **Transcript** panel. Recording into an existing note adds to that note: the new transcript continues after the old one.
+Cilica creates a meeting note named after the app and the time, such as "Zoom meeting · 14:05", or "Recording · 14:05" when no meeting app is involved, and opens it on the **Transcript** panel. Recording into an existing note adds to that note: the new transcript continues after the old one.
 
 :::transcript
 Person 1: Shall we start with the launch date?
@@ -50,7 +50,9 @@ With **Listen for meetings** on (it is on by default), Cilica notices when a mee
 | **Ask first** (default) | A notification reads "{App} meeting detected", with a **Record** button. Nothing is recorded unless you click it. |
 | **Start recording** | Recording starts by itself, and a notification with a **Stop** button tells you so. |
 
-The apps that count are listed under **Meeting apps** on the same page: Zoom, Microsoft Teams, Google Meet, Slack, WhatsApp, FaceTime, Webex, Discord and Around. Remove any you do not want to trigger the prompt.
+The apps that count are listed under **Meeting apps** on the same page: Zoom, Microsoft Teams, Google Meet, Slack, WhatsApp, FaceTime, Webex, Discord and Around. Remove any you do not want to trigger the prompt. Cilica also recognises Skype and Whereby, which you can add to the list. Other names can be typed in but are never matched, because Cilica only knows how to spot these apps.
+
+The notification appears inside Cilica's window. If the window is closed to the menu bar or tray, you see it when you open Cilica, so start the recording with the shortcut instead.
 
 Meetings in a browser, such as Google Meet, are noticed on macOS only, and only if you allow the optional **Accessibility** permission. Cilica uses it to read window titles.
 
@@ -121,7 +123,7 @@ If you quit while a meeting is being finished, Cilica asks first. A recording cu
 | **Cilica cannot hear the microphone** | Click **Open Settings** and allow Cilica to use the microphone. |
 | **Recording your microphone only** | Cilica cannot hear the other people. On macOS, allow Cilica under System Settings › Privacy & Security › Screen & System Audio Recording, then start a new recording. |
 | **Microphone disconnected** | Nothing. Cilica keeps recording the call audio and picks the microphone up again when it is back. |
-| **Transcript saved**, with no summary | No model is set up. Click **Open settings** and add one. |
+| **Transcript saved**, with no summary | No model is set up. Click **Open settings** and add one for your next meetings. For this meeting, ask Cilica to write notes from the transcript once the model works. See [Meeting summaries](/docs/using/summaries/#if-the-summary-was-not-written). |
 
 For more, see [Troubleshooting](/docs/using/troubleshooting/).
 

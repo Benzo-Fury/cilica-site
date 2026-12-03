@@ -37,17 +37,19 @@ Results are grouped. A group appears only when it has something in it.
 
 If nothing matches, a **Close** group may list near phrases that someone said in a meeting. Choose one to search for it.
 
-Search ignores accents, so "cafe" finds "café".
+Matches in the text of notes and transcripts ignore accents, so "cafe" finds "café". Title matches at the top of **Notes** need the accents typed as they are written. A title that differs only by accents still turns up, lower in the same group, with the words around the match.
 
 ## Search in plain language
 
 Type what you remember and Cilica reads the parts it understands as filters. The rest of your words are searched as text.
 
 ```text
-meetings with Sam last week about pricing
+pricing meetings with Sam last week
 ```
 
 This looks for meetings that Sam was in, held last week, that mention "pricing".
+
+Every word that is not read as a filter has to appear in the note. Leave out linking words such as "about": `meetings with Sam last week about pricing` only finds notes that also contain the word "about".
 
 | To filter by | Type something like | Chip shown |
 | --- | --- | --- |
@@ -154,7 +156,7 @@ Cilica matches the form of what you selected: "Happy" becomes "Glad", and "walke
 
 The selection must be plain text in one paragraph, at most 4 words and 40 characters. If a word has no synonyms, nothing is shown.
 
-The thesaurus is built into the app and never uses the network. It uses the ABC Thesaurus, licensed CC BY-SA 4.0, with word forms from Open English WordNet.
+The thesaurus is built into the app and never uses the network. It is adapted from the [ABC Thesaurus](https://github.com/Benzo-Fury/abcthesaurus-data) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), with irregular word forms from [Open English WordNet](https://en-word.net/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 
 ## Text in images
 

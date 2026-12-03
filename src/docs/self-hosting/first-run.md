@@ -56,12 +56,12 @@ Setup then closes for good. Opening the setup page again says "This server is al
 
 ## Add a passkey or two-factor
 
-Admins sign in to the dashboard with a passkey or two-factor. The dashboard does not open until the owner has one of them.
+The dashboard opens only for admins whose account has a passkey or two-factor sign-in set up, so it does not open until the owner has one of them.
 
 - **A passkey** is quicker. It uses Touch ID, a security key or your phone. Select **Add a passkey**.
 - **An authenticator app** works where passkeys do not. Choose **Use an authenticator app instead**, confirm your password, scan the code with your app, and enter the 6-digit code it shows. Then store the backup codes somewhere safe. Each one signs you in once if you lose the app.
 
-> **Note:** Passkeys are tied to the server's public host name. Open the dashboard on that host name, not on an IP address or another name, or adding a passkey fails.
+> **Note:** Passkeys are tied to the server's public host name. Open the dashboard on that host name, not on an IP address or another name. On any other address the browser refuses to make the passkey, and the dashboard tells you the address where passkeys work.
 
 Dashboard sign-ins last 12 hours. Destructive actions, such as deleting an account or replacing a provider key, ask you to confirm it is you again. See [Admin dashboard](/docs/self-hosting/admin-dashboard/).
 
@@ -99,24 +99,27 @@ The app signs in through your browser, then sets up encryption on the computer.
 ### In an install you already use
 
 1. Open Settings, then **Account and sync**.
-2. Under **Your own server**, type the host name in **Server address** and press <kbd>Enter</kbd>.
-3. Watch the three checks.
+2. Under **Your own server**, type the host name in **Server address**, then select **Look up** or press <kbd>Enter</kbd>. The app ticks off three checks: reaching the host, checking it's a Cilica server, and reading what it offers.
+3. Review the server's name, version and **What it offers**, then select **Sign in**.
+4. Sign in in your browser, then select **Allow**.
+5. Back in Cilica, set up encryption and save your recovery key.
 
-   | Check | What it tells you |
-   | --- | --- |
-   | Reaching `<host>` | The app could connect to that address. If this fails, check the host name, DNS and the reverse proxy. |
-   | Checking it's a Cilica server | The address answered as a Cilica server. If this fails, the proxy is probably sending the request somewhere else. |
-   | Reading what it offers | The app read the server's name, version and features. |
+### If the lookup fails
 
-4. Review the server's name, version and **What it offers**, then select **Sign in**.
-5. Sign in in your browser, then select **Allow**.
-6. Back in Cilica, set up encryption and save your recovery key.
+The app says "That server didn't work." followed by the reason:
 
-If the lookup fails, the app says "That server didn't work." with the reason.
+| The app says | What to check |
+| --- | --- |
+| "Cilica could not reach `<host>`. Check the address and your internet connection, then try again." | Nothing answered: the host name, DNS, a firewall, the reverse proxy or its TLS certificate. |
+| "`<host>` took too long to answer. Try again in a moment." | The server or the proxy is up but slow or stuck. Check the server's log. |
+| "`<host>` doesn't look like a Cilica server. Check the address with whoever runs it." | Something answered, but not the Cilica server. The proxy is probably sending the request elsewhere, or the address is wrong. |
+| "That address sends Cilica to `<address>`. Use that address instead." | The server or proxy redirected the app. The app never follows redirects, so type the address it names. |
+| "This server needs a newer version of Cilica. Update Cilica, then try again." | The server is newer than the app. Update the app. |
+| "This server is too old for this version of Cilica. Ask whoever runs it to update it." | [Upgrade the server](/docs/self-hosting/upgrade/). |
 
 Things to know:
 
-- **You can type a bare host name.** The app adds `https://`. It uses `http://` only for `localhost`, `127.0.0.1` and `::1`.
+- **You can type a bare host name.** The app adds `https://`. It uses `http://` only for addresses on the same computer: `localhost`, names ending in `.localhost`, `127.0.0.1` and `::1`.
 - **One server at a time.** A computer is connected to one server. Moving to another server is an export and an import, not a transfer between servers.
 - **A second computer needs unlocking.** After signing in, it gets your keys from another device's approval, your recovery key or a passkey. See [Encryption and unlocking](/docs/using/encryption-and-unlocking/).
 
@@ -127,7 +130,7 @@ More on the app's side is in [Accounts and servers](/docs/using/accounts-and-ser
 Open `https://<your server>/`. You are sent to the sign-in page. After you sign in:
 
 - If the web editor is installed, turned on, and included in your plan, Cilica opens at `/app`. The browser then unlocks like a new computer.
-- Otherwise you see a page that points you to the desktop app.
+- Otherwise you see **You're signed in**, which says why the browser can't open your notes, links to the desktop app and shows the server's address to type into it. Admins also get an **Open the admin dashboard** button.
 
 The web editor is an optional part. See [Optional parts](/docs/self-hosting/optional-parts/) to install it, and [Web editor](/docs/using/web-editor/) for how it works.
 

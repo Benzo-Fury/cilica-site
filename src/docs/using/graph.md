@@ -75,7 +75,7 @@ Under a note's text, **Connections** shows a small graph of the notes around it.
 
 - Set **How far out** to **1 step** for direct neighbours, or **2 steps** to include their neighbours too.
 - Click a dot to open that note or person, to create a note that does not exist yet, or to open the full graph on a tag.
-- Choose **Open in graph** to see the note in the full graph.
+- Choose **Open in graph** to open the full graph centred on the note, which is labelled and drawn in the accent colour.
 
 Below the small graph, **Linked mentions** and **Unlinked mentions** list the notes that link to or mention this one. See [Links, tags and properties](/docs/using/links-tags-properties/).
 

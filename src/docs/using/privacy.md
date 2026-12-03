@@ -42,6 +42,7 @@ These features run entirely on your computer and send nothing:
 - Telling speakers apart and recognising saved voices.
 - Finding text in images.
 - The thesaurus, search and the graph.
+- **Check spelling**, which uses your system's own spell checker.
 - Home's statistics, the swear jar and achievements.
 
 ## What leaves your computer, and when
@@ -68,7 +69,14 @@ These features run entirely on your computer and send nothing:
 
 Notes never load images from the web when you open them. An image added by link is downloaded once and kept on your computer.
 
-With suggestions on, Cilica also uses your model to suggest things to do for the open note. Turn off **Suggest things to do** in Settings › AI and Cilica only uses your model when you ask it something.
+Once a model is set up, Cilica uses it at these moments:
+
+- When you send it a message, and once more after your first message in a conversation, to title the conversation from that message.
+- When a recording ends, to write the meeting summary, its title and its sidebar snippet from the transcript and your jottings.
+- When a scheduled task runs.
+- While **Suggest things to do** is on, when you open a note with text in it: the start of the note and of its transcript (up to 3,000 characters each) go to the model, which suggests things to ask about it.
+
+Turning off **Suggest things to do** in Settings › AI stops only the suggestions. Summaries, conversation titles and tasks still use the model. To keep everything on your computer, use a local model with Ollama.
 
 ## Cilica, the assistant, and model providers
 

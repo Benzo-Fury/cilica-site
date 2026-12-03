@@ -28,10 +28,10 @@ Every line has `time`, `level` and `message`, then any fields for that event.
 
 ### What is redacted
 
-Logs never contain content, keys, tokens or readable email addresses. Redaction works by field name, before a line is written:
+Logs never contain content, keys, tokens or readable email addresses. Redaction happens before a line is written:
 
 - A field whose name contains any of these words is replaced with `[redacted]`: `password`, `secret`, `token`, `authorization`, `cookie`, `apikey`, `api_key`, `key`, `signature`, `ciphertext`, `body`, `content`, `plaintext`, `wrap`, `seal`, `verifier`, `challenge`.
-- A field that holds an email address is replaced with a short fingerprint. The fingerprint is keyed from the master key, so someone reading the log can't confirm a guessed address by hashing it, but you can still follow one person across lines.
+- A field whose name contains `email`, and any value that is an email address on its own, is replaced with a short fingerprint such as `email:3f9a1c0b7d`. The fingerprint is keyed from the master key, so someone reading the log can't confirm a guessed address by hashing it, but you can still follow one person across lines. After a master key rotation the same address gets a new fingerprint.
 - Binary values are written as `[bytes]`.
 - Errors keep their name and message only.
 
@@ -100,22 +100,24 @@ What the server deletes by itself:
 | Run history of server-run tasks | 90 days |
 | Task runner node records | A day after the node was last seen |
 | Idempotency keys of the management API | 24 hours |
-| A deleted account's data | Erased by a background job soon after an admin deletes the account |
+| A deleted account's data | Queued for erasure the moment an admin deletes the account, and erased as soon as a worker picks the job up |
 
-## What is never pruned
+## What is never pruned by age
 
-These tables only grow. Nothing in the server deletes from them, so allow for them when you plan database storage.
+These tables grow with use. The server never trims them by age, so allow for them when you plan database storage.
 
 | Table | Holds | Notes |
 | --- | --- | --- |
 | `audit_event` | The audit log | Append-only by design. The database refuses updates and deletes. |
-| `usage_event` | One row per metered AI request or transcription stream | Split into one table per month. Old months are never dropped. |
+| `usage_event` | One row per metered AI request, transcribed file or transcription stream | Split into one table per month. Old months are never dropped. An account's rows go when the account is deleted. |
 | `webhook_delivery` | Every webhook delivery and its payload | Deleted only when you delete its endpoint. |
 | `failed_job` | Jobs that used every attempt | Kept until someone retries them. |
 
+No scheduled job removes expired sign-in sessions or old sign-in and verification links either.
+
 On a small server these stay small. On a busy one, with many AI requests or busy webhooks, watch them. The server gives you no setting for trimming them.
 
-People's notes also take space for as long as they keep them: the note history in PostgreSQL and files in storage. A plan's `storageBytes` quota limits how much each account can store. See [Sign-up and plans](/docs/self-hosting/sign-up-and-plans/).
+People's notes also take space for as long as they keep them: files in storage, and in PostgreSQL each note's latest snapshot and the changes made since it. When a device stores a new snapshot of a note, the server deletes the changes that snapshot covers. A plan's `storageBytes` quota limits how much each account can store. See [Sign-up and plans](/docs/self-hosting/sign-up-and-plans/).
 
 ## Related
 

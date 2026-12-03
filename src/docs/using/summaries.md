@@ -35,7 +35,13 @@ Cilica also picks up to three lines from the meeting, word for word. They are no
 
 ### Title and snippet
 
-Cilica also writes a short title for the meeting and a one-line snippet for the sidebar. A title you typed yourself is never replaced.
+Cilica also writes a one-line snippet for the sidebar, and a short title when the note still has the title it was given automatically.
+
+- A note named after a meeting app, such as "Zoom meeting · 14:05", gets a new title from the summary.
+- A note named "Recording · 14:05", which is what a recording you start yourself is called, keeps that name, and so does "Google Meet · 14:05".
+- A title you typed yourself is never replaced.
+
+Rename the note whenever you like: click its title and type.
 
 ## How your jottings are woven in
 
@@ -64,7 +70,7 @@ Summaries are only as good as the transcript and the model. A larger model write
 
 The summary is ordinary Markdown in your note. Once it has finished, edit it like any other text: correct a name, tick off an action item, delete a section you do not need.
 
-You can ask Cilica to rework it: "Shorten the summary to two sentences", or "Add owners to the action items from the transcript". Its edit comes back as a diff for you to accept. See [Review and undo Cilica's changes](/docs/using/review-and-undo/).
+You can ask Cilica to rework it: "Shorten the summary to two sentences", or "Add owners to the action items from the transcript". Its edit comes back as a diff for you to accept, unless you turned on **Apply edits without asking**. See [Review and undo Cilica's changes](/docs/using/review-and-undo/).
 
 ## Undo a summary
 
@@ -81,11 +87,13 @@ Either way, the transcript is untouched.
 | --- | --- |
 | **Transcript saved**, with a reason | No model is set up, or the provider is not ready. Click **Open settings** and fix what the message names. The recording and transcript are safe. |
 | **Meeting notes not written** | The model failed this time. Click **Try again** on the notification. |
-| A message that the meeting has no transcript to summarise | Nobody was heard. Check the microphone and the system audio permission before your next meeting. See [Record a meeting](/docs/using/record-a-meeting/). |
+| **Meeting notes not written**, saying the meeting has no transcript to summarise | Nobody was heard, so there is nothing to summarise and trying again will not help. Check the microphone and the system audio permission before your next meeting. See [Record a meeting](/docs/using/record-a-meeting/). |
 
-There is no menu item that writes a summary again on demand. **Try again** appears only on the notification after a failure. To get a different summary of a finished meeting, ask Cilica in the panel, for example "Rewrite this note's summary from the transcript, with more detail on the budget discussion."
+Setting up a model after **Transcript saved** does not write the summary for that meeting. Summaries are written when a recording ends, and the notification offers no way back. Once a model is set up, open the meeting note and ask Cilica for the notes, for example "Write meeting notes for this note from its transcript."
 
-> **Note:** When a summary is written again for a note, for example after a retry, everything above **Your notes** is replaced by the new summary. Text under **Your notes** is kept. Move anything you want to keep under that heading first.
+There is no menu item that writes a summary again on demand. **Try again** appears only on the notification after a failure, and only until the notification closes. To get a different summary of a finished meeting, ask Cilica in the panel, for example "Rewrite this note's summary from the transcript, with more detail on the budget discussion."
+
+> **Note:** When a summary is written again for a note, after a retry or when you record into the same note again, everything above **Your notes** is replaced by the new summary. Text under **Your notes** is kept. Move anything you want to keep under that heading first.
 
 ## Scheduled tasks and meetings
 

@@ -82,10 +82,11 @@ See [Accounts and servers](/docs/using/accounts-and-servers/) and [Encryption an
 
 Cilica has no built-in way to move its data, but the data folder holds everything except your keys. You can copy it yourself.
 
-1. Quit Cilica on the old computer. If it stays in the menu bar or tray, quit it from there.
-2. Copy the whole data folder to the same location on the new computer.
-3. Install Cilica on the new computer and open it.
-4. Enter your API keys again in **Settings › AI** and **Settings › Transcription**. Keys do not come across, because they are in the old computer's keychain.
+1. If you are signed in to a server, sign out in **Settings › Account and sync** first, or use [With a server](#with-a-server) instead. Your session and encryption keys are in the old computer's keychain and do not come across.
+2. Quit Cilica on the old computer. If it stays in the menu bar or tray, quit it from there.
+3. Copy the whole data folder to the same location on the new computer.
+4. Install Cilica on the new computer and open it.
+5. Enter your API keys again in **Settings › AI**, **Settings › Transcription** and **Settings › Import**. Keys do not come across, because they are in the old computer's keychain.
 
 ## Remove everything
 
@@ -116,7 +117,7 @@ With the switch on, Setup deletes both data folders and Cilica's saved keys from
 
 > **Warning:** Deleting the data folder deletes every note, transcript and recording on this computer for good. Export what you want to keep first.
 
-If you are signed in to a server, the encrypted copy on the server is separate. Deleting local data does not delete it.
+If you are signed in to a server, the encrypted copy on the server is separate. Deleting local data does not delete it. To have your account and everything the server holds for it deleted, ask whoever runs your server. For Cilica Cloud, see [Get help](/docs/using/get-help/).
 
 ## The web editor
 

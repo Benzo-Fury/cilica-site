@@ -27,15 +27,25 @@ On a new server the dashboard starts with a setup page for creating the owner. S
 
 Admins sign in with the same account they use in the app. Three rules apply only to the dashboard:
 
-- **Strong sign-in.** An admin must have a passkey or two-factor sign-in set up. Until they do, the dashboard asks them to add one and opens nothing else.
-- **12-hour sessions.** A dashboard sign-in lasts 12 hours, then the admin signs in again. The dashboard warns shortly before it ends.
+- **A passkey or two-factor on the account.** An admin's account must have a passkey or two-factor sign-in set up. Until it does, the dashboard asks them to add one and opens nothing else. The check is on what the account has set up, not on how the admin signed in this time.
+- **12-hour sessions.** A dashboard sign-in lasts 12 hours, then the admin signs in again. In the last 5 minutes the sidebar says "Your admin session ends in …" with a **Stay signed in** button.
 - **Confirm it's you.** Destructive actions need a sign-in less than 5 minutes old. If yours is older, a **Confirm it's you** dialog asks for your passkey, or your password and authenticator code. It must be the same admin.
 
 Actions that ask you to confirm include: deleting an account or organisation, resetting someone's two-factor sign-in, archiving a plan, changing an admin's role, creating or revoking an API key, disabling a service account, rotating or deleting a webhook, setting or deleting a provider key, deleting a provider or model, revoking a shared link, deleting a server-run task and giving the task runner a new key.
 
 ## Getting around
 
-Press <kbd>Cmd</kbd>+<kbd>K</kbd>, or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows and Linux, to jump to a page or person. The dashboard has a light and a dark theme. It loads nothing from other sites: fonts and icons are part of the server.
+The dashboard has a light and a dark theme. It loads nothing from other sites: fonts and icons are part of the server.
+
+| Keys | What they do |
+| --- | --- |
+| <kbd>Cmd</kbd>+<kbd>K</kbd>, or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows and Linux | Search or jump to a page or person. |
+| <kbd>/</kbd> | Search the page you are on. |
+| <kbd>G</kbd> then <kbd>H</kbd>, <kbd>P</kbd>, <kbd>O</kbd>, <kbd>M</kbd>, <kbd>S</kbd>, <kbd>A</kbd> or <kbd>Y</kbd> | Go to Home, People, Organisations, Moderation, Services, Activity or System. |
+| <kbd>?</kbd> | Show every shortcut. |
+| <kbd>J</kbd> and <kbd>K</kbd> | In a table, move to the next or previous row. |
+| <kbd>Enter</kbd> | In a table, open the row's card. |
+| <kbd>Esc</kbd> | Close the card or clear the selection. |
 
 ## Pages
 
@@ -72,7 +82,7 @@ What that means for each page:
 | --- | --- | --- | --- | --- |
 | Home | Yes | Yes | Yes | Yes |
 | People | Yes | Yes | Read only | Read, and change plans |
-| Organisations | Yes | Yes | Read only | Read only |
+| Organisations | Yes | Yes | Read only | Read, and change plans |
 | Moderation | Yes | Yes | Read only | No |
 | Plans | Yes | Yes | Read only | Yes |
 | Insights | Yes | Yes | Yes | Yes |
@@ -82,7 +92,7 @@ What that means for each page:
 | Developers | Yes | Yes | No | No |
 | Settings | Yes | Yes, except Team and roles | Read only | No |
 
-Pages a role can't open are left out of the sidebar. Actions it can't take are shown locked, with the role that can ("Only Billing and Admin roles can change plans."). The server checks every request against the role whatever the page shows.
+Pages a role can't open are left out of the sidebar. Actions it can't take are shown locked, with the roles that can ("Only Billing, Admin and Owner roles can change plans."). The server checks every request against the role whatever the page shows.
 
 ### Add an admin
 

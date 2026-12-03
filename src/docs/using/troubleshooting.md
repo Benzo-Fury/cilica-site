@@ -25,15 +25,16 @@ System audio needs macOS 14.4 or later.
 
 ### Cilica cannot hear the microphone
 
-**What you see:** recording does not start, with "Cilica cannot hear the microphone", or:
-
-```text
-Cilica is not allowed to use the microphone. Allow it in System Settings › Privacy & Security › Microphone, then try again.
-```
+**What you see:** recording does not start, and a message says Cilica cannot hear the microphone or is not allowed to use it.
 
 **Cause:** the microphone permission is off.
 
-**Fix:** on macOS, allow Cilica in System Settings › Privacy & Security › Microphone. On Windows, turn on microphone access for desktop apps in the system's privacy settings. Then record again.
+**Fix:**
+
+- **macOS:** allow Cilica in System Settings › Privacy & Security › Microphone.
+- **Windows:** click **Open Settings** in the message, or open Settings › Privacy & security › Microphone yourself. Turn on microphone access, and let desktop apps use the microphone.
+
+Then record again.
 
 ### The transcript is empty
 
@@ -108,7 +109,9 @@ The audio is always recorded in full, whatever the live transcript manages.
 
 ### A model did not download
 
-Speech models are several hundred megabytes. If a download fails, click **Try again** on the model's row. Cilica keeps the part that already arrived and carries on from there. Each finished file is checked before it is used.
+**What you see:** a toast reads "{Model} did not download", with the reason, and the model's row in Settings › Transcription shows **Download** again.
+
+Speech models are several hundred megabytes, so a slow or broken connection can stop them. Check your connection, then click **Download** on the model's row again. Cilica keeps the part that already arrived and carries on from there. Each finished file is checked before it is used.
 
 Models download once and then work offline.
 
@@ -140,8 +143,9 @@ See [Models and keys](/docs/using/models-and-keys/).
 
 ### Meeting notes were not written
 
-- "Transcript saved", followed by the reason: no model is set up. The transcript is safe. Click **Open settings**, set up a provider, and Cilica can write the notes.
+- "Transcript saved", followed by the reason: no model is set up. The transcript is safe. Click **Open settings** and set up a provider, so your next meetings get notes. The meeting you just recorded does not get them by itself: open it and ask Cilica to write notes from the transcript.
 - "Meeting notes not written": the provider failed. Click **Try again** on the toast.
+- "Meeting notes not written", saying the meeting has no transcript to summarise: nobody was heard. Trying again will not help. See [The transcript is empty](#the-transcript-is-empty).
 
 ### Cilica stopped part way
 
@@ -172,7 +176,9 @@ See [Models and keys](/docs/using/models-and-keys/).
 | "Use https:// for this server." | Cilica only connects without encryption to a server on the same computer. Use the `https` address. |
 | "This server needs a newer version of Cilica. Update Cilica, then try again." | Update Cilica in Settings › General. |
 | "This server is too old for this version of Cilica. Ask whoever runs it to update it." | Ask whoever runs the server. |
-| "The sign-in ran out before it was finished in your browser." | Cilica waits 15 minutes. Start again and finish in the browser. |
+| "The sign-in ran out before it was finished in your browser." | Cilica waits 15 minutes for your browser to send you back. Start again and allow it in the browser. |
+| "The sign-in was cancelled in your browser." | Start again if that was a mistake. |
+| "Cilica couldn't get ready to sign in." | Cilica could not listen on your computer for the browser to come back. Try again, and restart Cilica if it keeps happening. |
 | "Cilica could not use your keychain. Check that it is unlocked, then try again." | Unlock your system's keychain. |
 
 ### Sync is paused or not syncing
@@ -191,7 +197,7 @@ If you see "Signed out of" followed by the server's name, the server ended your 
 
 ### A device is waiting to be approved
 
-**What you see:** the new computer shows a 6-digit code and "Waiting for your other device."
+**What you see:** the new computer shows a 6-digit code, in two groups of three, and "Waiting for your other device."
 
 **Fix:** open Cilica on a computer or browser where your notes already open. A dialog asks whether to allow the new device. Check the codes match, click **The codes match**, then **Allow**.
 
@@ -210,6 +216,8 @@ If you see "Signed out of" followed by the server's name, the server ended your 
 | "The passkey page in your browser expired. Try again, and touch your passkey within 10 minutes." | Try again. |
 | The server "doesn't offer passkeys for unlocking." | Approve from another device, or use your recovery key. |
 | "This computer was removed from your account." | Approve it again from another device, or use your recovery key. |
+
+If Settings › Account and sync says your encrypted notes and keys on the server were deleted when your account started over, someone started the account over from the browser. Click **Continue** to make new keys on this computer. If it was not you, change your password.
 
 If you have lost every device, passkey and your recovery key, see "If you lose every way in" in [Encryption and unlocking](/docs/using/encryption-and-unlocking/).
 
@@ -244,7 +252,8 @@ If you run the server, see [self-hosting troubleshooting](/docs/self-hosting/tro
 | "Cilica could not reach GitHub. Check your connection and try again." | Check your connection. |
 | "The latest release is still being published. Try again in a few minutes." | Wait a few minutes. |
 | "The update's signature did not match, so it was not installed. Download it from GitHub instead." | Download the latest version from the [releases page](https://github.com/CilicaApp/client/releases). |
-| "Cilica could not replace itself. Check it is in Applications and you can write there, then try again." | Move Cilica to your Applications folder. |
+| On macOS or Linux, a message that Cilica could not replace itself | On macOS, move Cilica to your Applications folder and try again. On Linux, make sure you can write to the folder that holds the AppImage. A `.deb` install updates through your package manager instead. |
+| On Windows, a message that Cilica could not start the update's installer | Try again, or download Cilica Setup from the [releases page](https://github.com/CilicaApp/client/releases). |
 
 ## Windows and Linux
 

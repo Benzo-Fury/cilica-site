@@ -40,7 +40,7 @@ Everything except sync is optional. Some features need extra setup, which the pa
 | Reverse proxy with TLS | Yes, in production | The server does not handle TLS itself. Caddy or nginx sits in front of it. |
 | Email provider | In practice, yes | SMTP, Resend or Postmark. Without one, only the owner can sign in. |
 | Valkey | No | A Redis-compatible store. Needed only when you run more than one server node. |
-| Web editor build | No | Built from the app's repository. Powers `/app`, shared links, passkey unlock and starting over. |
+| Web editor build | No | Comes from the app's repository, as a release the server pins or as your own build. Powers `/app`, shared links, passkey unlock and starting over. |
 | Task runner | No | A second program, `cilica-task-runner`, built from the app's repository. Runs remote scheduled tasks. |
 
 There are no published Docker images or binaries of the server. Every install builds from a checkout of the [server repository](https://github.com/CilicaApp/server).

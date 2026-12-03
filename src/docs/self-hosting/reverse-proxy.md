@@ -20,8 +20,10 @@ Most proxy defaults suit ordinary web pages. A Cilica server needs three things 
 | Requirement | Why | What breaks without it |
 | --- | --- | --- |
 | WebSocket upgrades on `/api/v1/realtime` and `/api/v1/transcribe/stream` | Live updates, presence, and streamed transcription use WebSockets. | Changes arrive late, cursors do not show, and cloud transcription through the server fails. |
-| Request bodies up to 512 MiB | Files upload through the server when it stores them on disk. One file can be up to 512 MiB. | Larger attachments fail to upload. nginx allows only 1 MiB unless you raise it. |
-| Long-lived responses, without buffering | A reply from a model streams for up to 15 minutes. Live connections stay open, and the server closes one only after 120 seconds of silence. | Long replies are cut off, or arrive all at once at the end. |
+| Request bodies up to 512 MiB | Files upload through the server when it stores them on disk, and one file can be up to 512 MiB. Sync pushes of up to 80 MiB pass through the proxy with any storage. | Larger attachments and pushes fail to upload. nginx allows only 1 MiB unless you raise it. |
+| Long-lived responses, without buffering | A reply from a model can take up to 60 seconds to start and streams for up to 15 minutes. Live connections stay open, and the server closes one only after 120 seconds of silence. | Long replies are cut off, or arrive all at once at the end. |
+
+The proxy doesn't need to pass the original `Host` header or set `X-Forwarded-Proto`. The server builds every address it hands out from `CILICA_PUBLIC_URL`, and checks where browser requests come from against that address too.
 
 The server sends its own security headers, including `Strict-Transport-Security` when the public address is `https`. You do not need to add them in the proxy.
 
@@ -134,9 +136,9 @@ What each part is for:
 ## Check it works
 
 1. Open `https://notes.example.com/healthz`. It answers `{"ok":true}`.
-2. Open `https://notes.example.com/readyz`. It answers when the server can reach its database.
+2. Open `https://notes.example.com/readyz`. It answers `{"ok":true}` when the server can reach its database, and `{"ok":false}` with status `503` when it can't.
 3. Open `https://notes.example.com/.well-known/cilica`. It returns a short JSON document with the server's name and what it offers. This is what the app reads when you type the server's address.
-4. After the [first run](/docs/self-hosting/first-run/), sign in from the app on two computers and edit the same note. Changes that appear within a second or two show that WebSockets get through.
+4. After the [first run](/docs/self-hosting/first-run/), sign in from the app on two computers and edit the same note. If the change appears on the other computer within a few seconds, WebSockets get through. Without them, changes wait for the app's next regular sync, which can take up to 5 minutes.
 
 ## A separate address for the dashboard
 

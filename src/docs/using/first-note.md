@@ -64,8 +64,8 @@ Cilica is the assistant. It can read your notes and change them, and you can und
 1. Open the first note.
 2. Press <kbd>Cmd</kbd>+<kbd>J</kbd>, or <kbd>Ctrl</kbd>+<kbd>J</kbd> on Windows and Linux, to open Cilica.
 3. Type `Turn this note into a checklist` and press <kbd>Enter</kbd>.
-4. Cilica reads the note and suggests an edit. The suggestion appears as a card that shows what would change.
-5. Choose **Accept** to apply the edit, or **Reject** to leave the note as it is.
+4. Cilica reads the note and suggests an edit. The suggestion appears as a card that shows what would change. If Cilica answers in the conversation instead, ask it to edit the note.
+5. Choose **Accept** to apply the edit, or **Reject** to leave the note as it is. If you have turned on **Apply edits without asking** in **Settings › AI**, the edit is applied at once instead.
 
 To take back a change you accepted, choose **Undo** on the message that appears. You can also press <kbd>Cmd</kbd>+<kbd>Z</kbd> (<kbd>Ctrl</kbd>+<kbd>Z</kbd> on Windows and Linux) while the cursor is not in a text field.
 

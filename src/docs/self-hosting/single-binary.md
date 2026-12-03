@@ -15,7 +15,7 @@ You need [Bun](https://bun.sh) and Git on the machine you build on. The binary i
 
    ```bash
    git clone https://github.com/CilicaApp/server.git
-   cd cilica-server
+   cd server
    ```
 
 2. Install the dependencies.
@@ -32,7 +32,7 @@ You need [Bun](https://bun.sh) and Git on the machine you build on. The binary i
 
 The result is `dist/cilica-server`. The machine that runs it does not need Bun.
 
-To include the web editor in the binary, or to add the task runner, see [Optional parts](/docs/self-hosting/optional-parts/).
+The build says whether it embedded the web editor. It does when the repository pins a web editor release in `web-editor.lock.json`, which it downloads from GitHub and checks. Otherwise the binary serves no web editor. For that, and to add the task runner, see [Optional parts](/docs/self-hosting/optional-parts/).
 
 ## Run it
 
@@ -45,6 +45,8 @@ The server reads its start-up settings from environment variables. Three are req
 | `DATABASE_URL` | Your PostgreSQL database, such as `postgres://cilica:password@localhost:5432/cilica`. |
 
 `NODE_ENV` defaults to `production`, so leave it unset. The full list is in [Configuration](/docs/self-hosting/configuration/).
+
+The binary also reads a `.env` file in the folder it starts in, if there is one. Variables already set in the environment take precedence. Keep that folder free of stray `.env` files, such as a development copy.
 
 1. Create an empty PostgreSQL database and a user that owns it.
 2. Make a master key and keep the line it prints.
@@ -93,7 +95,7 @@ Run each as `cilica-server <command>`. With no command, the server runs `serve`.
 | Code | Meaning |
 | --- | --- |
 | `0` | The command finished, or the server stopped cleanly after `SIGTERM` or `SIGINT`. For `healthcheck`: the server answered. |
-| `1` | For `healthcheck`: the server did not answer in time. |
+| `1` | For `healthcheck`: the server did not answer in time. For other commands: an unexpected error, such as a database the server can't reach. The error is printed before it exits. |
 | `2` | Unknown command. |
 | `78` | A configuration problem. The server prints every setting that is wrong before it exits, so you can fix them in one go. |
 
@@ -140,7 +142,8 @@ Notes on the example:
 
 - It assumes you copied `dist/cilica-server` to `/usr/local/bin/cilica-server`, and that a `cilica` user owns `/var/lib/cilica`.
 - `RestartPreventExitStatus=78` stops systemd restarting a server that cannot start because of a configuration problem.
-- `TimeoutStopSec=45` gives the server time to finish work in progress when it stops.
+- `TimeoutStopSec=45` gives the server time to finish work in progress when it stops: up to 30 seconds for background jobs, then up to 10 seconds to close its database connections. A reply from a model that is still streaming after that is cut off.
+- With `WorkingDirectory=/var/lib/cilica`, the server would also read a `.env` file in that folder. Keep the settings in the environment file only.
 
 Then load and start it.
 

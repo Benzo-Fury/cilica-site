@@ -1,9 +1,9 @@
 ---
 title: "Add the web editor and the task runner"
-description: "Build the web editor and the task runner from the app repository, give them to your Cilica server, and turn each on or off."
+description: "Give your Cilica server the web editor and the task runner from the app repository, and turn each on or off."
 ---
 
-Two parts of a Cilica server are not in the server repository: the web editor and the task runner. Both are built from the app's repository, because they use the same encryption and note code as the desktop app. A server runs without either.
+Two parts of a Cilica server come from the app's repository, not the server's: the web editor and the task runner. They use the same encryption and note code as the desktop app. A server runs without either.
 
 ## What each part enables
 
@@ -14,9 +14,9 @@ Two parts of a Cilica server are not in the server repository: the web editor an
 
 The web editor build does more than its name says. Shared links, passkey unlock and starting over all need the build installed, even when the web editor itself is turned off.
 
-## Get the app repository
+## Folder layout
 
-Both parts need a checkout of the [app repository](https://github.com/CilicaApp/client). The commands on this page assume it sits beside the server checkout, in a folder named `Cilica`.
+The task runner, and a web editor you build yourself, need a checkout of the [app repository](https://github.com/CilicaApp/client). The server's `compose.yaml` and the commands on this page expect it beside the server checkout, in a folder named `Cilica`. Run this in the folder that holds your server checkout:
 
 ```bash
 git clone https://github.com/CilicaApp/client.git Cilica
@@ -25,28 +25,60 @@ git clone https://github.com/CilicaApp/client.git Cilica
 Your folders then look like this:
 
 ```text
-cilica-server/
+server/
 Cilica/
 ```
 
+`server/` is the folder `git clone https://github.com/CilicaApp/server.git` made. The paths below, such as `../Cilica`, are relative to it. If you keep the app checkout somewhere else, change those paths to match.
+
 ## Add the web editor
 
-### Build it
+There are three ways to give the server a web editor build:
 
-You need Bun, Rust with the `wasm32-unknown-unknown` target, and the `wasm-bindgen-cli` version named in the app repository's `Cargo.lock`.
+| Way | What you need | How it works |
+| --- | --- | --- |
+| The pinned release | Nothing extra | The server checkout names one release of the web editor in `web-editor.lock.json`. `bun run build` and the Docker image download that release and embed it. |
+| Your own build, embedded | The app checkout and its build tools | You build the web editor and embed it in the binary or the image instead. |
+| Your own build, from a folder | The app checkout and its build tools | The server serves a build from a folder on disk. |
 
-In the app checkout:
+### The pinned release
+
+Each release of the app publishes the web editor as `cilica-web-<version>.tar.gz`. A server commit can pin one of them in `web-editor.lock.json`, with the archive's SHA-256. When that file is in your server checkout, building the server uses it with no extra steps:
+
+- `bun run build` downloads the archive, refuses it unless the SHA-256 matches, and embeds it in `dist/cilica-server`.
+- `docker compose build`, or `docker build .`, does the same inside the image.
+
+The build prints which version it embedded, and the server logs it at start in the `web editor build` line.
+
+If your checkout has no `web-editor.lock.json`, the build prints "No web editor build found: the binary won't serve /app." Use your own build instead, or pin a release yourself in the server checkout:
 
 ```bash
-bun install
-bun run build:web
+bun run web-editor:pin latest
 ```
 
-The build lands in `apps/desktop/dist-web`.
+Pinning checks the archive's GitHub build attestation, which needs the GitHub CLI (`gh`) installed and signed in. You can name a version instead of `latest`.
 
-### Give it to the server
+### Build it yourself
 
-Pick the row that matches how you run the server.
+You need Bun, Rust with the `wasm32-unknown-unknown` target, and the exact `wasm-bindgen-cli` version that the app repository's `Cargo.lock` names.
+
+1. Add the Rust target:
+   ```bash
+   rustup target add wasm32-unknown-unknown
+   ```
+2. In the app checkout, install the dependencies:
+   ```bash
+   bun install
+   ```
+3. Build the web editor:
+   ```bash
+   bun run build:web
+   ```
+   If `wasm-bindgen` is missing or the wrong version, the build stops and prints the exact `cargo install wasm-bindgen-cli --version … --locked` command to run. Run it, then build again.
+
+The build lands in `Cilica/apps/desktop/dist-web`.
+
+### Give your build to the server
 
 | How you run the server | What to do |
 | --- | --- |
@@ -54,7 +86,7 @@ Pick the row that matches how you run the server.
 | Single binary | Build the binary with `CILICA_WEB_EDITOR_BUILD` set to the folder. |
 | Either, from a folder on disk | Set `CILICA_WEB_EDITOR_DIR` to the folder. |
 
-**Docker.** Build the image with the web editor inside it:
+**Docker.** In the server checkout, build the image with your build inside it:
 
 ```bash
 docker build --build-context web-editor=../Cilica/apps/desktop/dist-web .
@@ -81,7 +113,7 @@ docker compose up -d --build
 CILICA_WEB_EDITOR_BUILD=../Cilica/apps/desktop/dist-web bun run build
 ```
 
-The build script says how many files it embedded. You can also copy the folder to `web-editor/` in the server checkout and run `bun run build` with no variable.
+The build script says how many files it embedded. You can also copy the folder to `web-editor/` in the server checkout and run `bun run build` with no variable. Either way, your build wins over the pinned release.
 
 **A folder on disk.** Set `CILICA_WEB_EDITOR_DIR` to a folder that holds the build, the one with `index.html` in it, and restart the server. A folder set this way wins over a build inside the binary. This is also the way to use it in a development checkout: in the app repository, `bun run watch:web` rebuilds on every change.
 
@@ -91,10 +123,10 @@ CILICA_WEB_EDITOR_DIR=/srv/cilica/dist-web
 
 ### Turn it on or off
 
-The web editor is on by default once the build is installed. Three things decide whether it opens for a person:
+The web editor is on by default once a build is installed. Three things decide whether it opens for a person:
 
-1. The build is installed.
-2. The **Web editor** switch is on, in the dashboard under Services › Web editor. The setting is `webEditor.enabled`.
+1. A build is installed.
+2. The **Web editor** switch is on, in the dashboard under Services, section **Web editor**. The setting is `webEditor.enabled`.
 3. The person's plan includes the `webEditor` feature. The default plan does.
 
 To turn it off, switch **Web editor** off, or fix it in the environment:
@@ -115,7 +147,7 @@ If the switch is on but no build is installed, the dashboard warns: "The web edi
 
 ## Add the task runner
 
-The task runner is a separate program, `cilica-task-runner`. The server starts it once for each run, and it exits when the run is done.
+The task runner is a separate program, `cilica-task-runner`. The server starts it once for each run, and it exits when the run is done. There is no published build of it: you build it from the app checkout.
 
 Before you add it, read what it means for privacy. To run a task, the runner opens a key that the person's device handed over. That key opens the person's personal notes for the length of the run. The app says so when a person turns a task on. Whoever controls the server's machine, its master key and the runner could do the same. See [Security model](/docs/self-hosting/security-model/).
 
@@ -127,7 +159,7 @@ Before you add it, read what it means for privacy. To run a task, the runner ope
 | Single binary | Build the runner with `cargo` and put it beside `cilica-server`. |
 | Development checkout | Build a debug runner and point `CILICA_TASK_RUNNER` at it. |
 
-**Docker.** You do not need Rust on the host. Build the image with the app checkout as a context:
+**Docker.** You do not need Rust on the host. In the server checkout, build the image with the app checkout as a context:
 
 ```bash
 docker build --build-context cilica-app=../Cilica .
@@ -144,7 +176,7 @@ With Docker Compose, uncomment these two lines under the `server` service in `co
 docker compose up -d --build
 ```
 
-To add both parts with Compose, list both contexts:
+To add the runner and your own web editor build with Compose, list both contexts:
 
 ```yaml
       additional_contexts:
@@ -176,17 +208,19 @@ CILICA_TASK_RUNNER=../Cilica/target/debug/cilica-task-runner
 
 Installing the runner is one of five conditions. The server offers remote tasks only when all of these hold:
 
-1. The runner is installed and the server can start it.
+1. The runner is installed, starts, and speaks the same job protocol as the server.
 2. A model is on offer through the server. Add a provider and a model first: see [Providers](/docs/self-hosting/providers/).
 3. Remote tasks are switched on. They are by default.
-4. A server node with the `tasks` role is running and healthy. A single server with the default roles is one.
+4. A node with the `tasks` role has reported a working runner in the last 3 minutes. A single server with the default roles is such a node.
 5. The person's plan includes both the `remoteTasks` and `ai` features. The default plan does.
 
 The runner makes its own key the first time the server starts with it. Nothing needs setting up by hand.
 
+If the runner and the server don't match, the runner's health in the dashboard says so: "The task runner speaks job protocol …, and this server speaks …. Install a matching runner."
+
 ### Turn it on or off
 
-In the dashboard, open Services › Remote tasks. It shows the switch, how many runs each node does at once, the longest a run may take, the task runner's health and recent runs.
+In the dashboard, open Services, section **Remote tasks**. It shows the switch, how many runs each node does at once, the longest a run may take, the task runner's health and recent runs.
 
 | Setting | Default | Environment override |
 | --- | --- | --- |
@@ -213,7 +247,8 @@ The same page can give the task runner a new key. After that, every task waits u
 
 ## Keep the parts up to date
 
-Both parts are built from the app repository, so they do not update when you update the server. When you [upgrade](/docs/self-hosting/upgrade/) the server, pull the app repository, rebuild the parts you use, and rebuild the image or binary with them.
+- **The pinned web editor release** changes with the server. When you [upgrade](/docs/self-hosting/upgrade/) and rebuild the server, you get the release its new commit pins.
+- **Your own web editor build and the task runner** don't update with the server. When you upgrade, pull the app checkout, rebuild the parts you use, then rebuild the image or binary with them.
 
 ## Related
 

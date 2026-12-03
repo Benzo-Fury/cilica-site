@@ -144,8 +144,8 @@ Nothing is sent until a model is set up. After that, Cilica contacts your provid
 | You send a message | Your message, the earlier messages in that conversation, and a short description of where you are: the open note's title and category, which panel is showing, whether a recording is running, and any text you have selected (up to 4,000 characters). |
 | Cilica reads something to answer you | The notes, transcripts, search results or earlier versions it opens. Each one appears as a step in the conversation and as a row in Cilica activity. Images in a note are sent only when the model can see images and Cilica looks at them. |
 | A recording ends | The meeting's transcript and anything you wrote in the note, so the summary can be written. A title and a one-line snippet are written by the fast model. |
-| You open a note with the panel showing suggestions | The start of the note and of its transcript (up to 3,000 characters each), so the fast model can write ideas for it. Turn off **Suggest things to do** to stop this. |
-| A conversation gets its first reply | The start of the conversation, so the fast model can give it a title. |
+| You open a note with the panel showing suggestions | The note's title, and the start of the note and of its transcript (up to 3,000 characters each), so the fast model can write ideas for it. Turn off **Suggest things to do** to stop this. Nothing else on this list stops with it. |
+| A conversation gets its first reply | Your first message in it, so the fast model can give the conversation a title. |
 | A scheduled task runs | The task's instruction and the notes in its scope that Cilica reads. See [Scheduled tasks](/docs/using/scheduled-tasks/). |
 | You save a key | One request to check that the key works. |
 

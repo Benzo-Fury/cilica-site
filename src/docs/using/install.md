@@ -10,8 +10,8 @@ Cilica is a desktop app. This page covers what you need, how to install it, what
 | Platform | Requirement |
 | --- | --- |
 | macOS | macOS 14.4 or later on Apple silicon. There is no Intel build. |
-| Windows | 64-bit (x64) Windows with WebView2. Cilica Setup installs WebView2 if it is missing. |
-| Linux | 64-bit (x64), as an AppImage or a `.deb` package. |
+| Windows | Windows 10 or 11, 64-bit (x64), with WebView2. Cilica Setup installs WebView2 if it is missing. |
+| Linux | 64-bit (x64), as an AppImage, a `.deb` package or an `.rpm` package. |
 
 macOS 14.4 is the minimum because Cilica records call audio with a system feature that arrived in that version.
 
@@ -20,6 +20,16 @@ On-device transcription needs a speech model, which you download during setup. T
 ## Download
 
 Get the installer for your platform from the latest release on GitHub: <https://github.com/CilicaApp/client/releases/latest>.
+
+| Platform | File |
+| --- | --- |
+| macOS | `Cilica_<version>_aarch64.dmg` |
+| Windows | `Cilica_<version>_x64_Setup.exe` |
+| Linux AppImage | `Cilica_<version>_amd64.AppImage` |
+| Linux, Debian and Ubuntu | `Cilica_<version>_amd64.deb` |
+| Linux, Fedora and openSUSE | `Cilica-<version>-1.x86_64.rpm` |
+
+The `.sig` files beside them are for Cilica's updater. You do not need them.
 
 Cilica is distributed directly, not through an app store.
 
@@ -36,21 +46,25 @@ The macOS release is signed and notarised by Apple, so it opens like any other d
 Windows ships one file, Cilica Setup (`Cilica_<version>_x64_Setup.exe`).
 
 1. Run the downloaded file.
-2. Choose **Options** if you want to change anything:
+2. Cilica Setup is not signed with a Windows code-signing certificate, so Windows may warn you. If it shows **Windows protected your PC**, choose **More info**, check that the app is `Cilica_<version>_x64_Setup.exe`, then choose **Run anyway**.
+3. Choose **Options** if you want to change anything:
    - **Folder**: where Cilica is installed. The default is `%LOCALAPPDATA%\Cilica`.
    - **Desktop shortcut**: off by default.
    - **Open Cilica when you sign in**: off by default.
-3. Choose **Install**.
-4. When Setup finishes, choose **Open Cilica**.
+4. Choose **Install**.
+5. When Setup finishes, choose **Open Cilica**.
 
 Cilica installs for your user only, so you do not need an administrator. If Cilica is already installed, the same file offers **Reinstall** or **Update** instead, and your notes and settings stay as they are.
 
 ## Install on Linux
 
-Download the AppImage or the `.deb` package from the release page.
+Download the AppImage, the `.deb` package or the `.rpm` package from the release page.
 
-- **AppImage**: make the file executable, then run it. An AppImage updates itself.
-- **`.deb`**: install it with your package manager. A `.deb` install does not update itself.
+- **AppImage**: make the file executable, then run it. In most file managers that is under the file's properties, or run `chmod +x` on it in a terminal.
+- **`.deb`**: install it with your package manager, for example `sudo apt install ./Cilica_<version>_amd64.deb`.
+- **`.rpm`**: install it with your package manager, for example `sudo dnf install ./Cilica-<version>-1.x86_64.rpm`.
+
+All three update themselves from inside Cilica. See [Update Cilica](#update-cilica).
 
 ## Go through setup
 
@@ -85,6 +99,8 @@ Choose where speech is turned into text.
 - **On this Mac**: a Whisper model that runs on your computer. Audio never leaves it. Pick **Base** (147 MB), **Small** (487 MB) or **Large v3 Turbo** (574 MB). Cilica marks the one that suits your hardware as recommended. Choose **Download**, and carry on while it downloads.
 - **Cloud service**: Soniox, AssemblyAI, Deepgram, OpenAI, or **Other** for any OpenAI-compatible service. You paste your own API key, which is saved in your keychain. While you use a cloud service, meeting audio goes to that service with your key.
 
+If you signed in to a server in step 1 and chose its transcription when it was offered, **Cloud service** shows **Cilica Cloud**, marked **In use**.
+
 See [Transcription](/docs/using/transcription/) for the full comparison.
 
 ### 4. Connect Cilica to a model
@@ -106,7 +122,7 @@ Cilica looks for notes from other apps on your computer and shows up to six of t
 
 ### 6. Make it yours
 
-Pick a **Theme** (**System**, **Light** or **Dark**) and a **Note typeface** (**Sans**, **Serif** or **Mono**). Both can be changed later in **Settings › Appearance**.
+Pick **Theme**, which here means light or dark (**System**, **Light** or **Dark**), and a **Note typeface** (**Sans**, **Serif** or **Mono**). Both can be changed later in **Settings › Appearance**, where you can also choose a theme with a landscape. See [Appearance](/docs/using/appearance/).
 
 Choose **Open Cilica** to finish. On the first run, Cilica opens on a note called "Welcome to Cilica" that covers the basics. Delete it whenever you like.
 
@@ -143,7 +159,7 @@ Cilica checks for a new version 30 seconds after it opens and every six hours af
 
 To check yourself, go to **Settings › General**, find the **Updates** group and choose **Check for updates**, then **Download**, then **Restart to update**.
 
-On Windows, restarting hands the update to Cilica Setup, which installs it and opens Cilica again. On Linux, only the AppImage updates itself.
+On Windows, restarting hands the update to Cilica Setup, which installs it and opens Cilica again. On Linux, the AppImage replaces itself. A `.deb` or `.rpm` install updates the installed package, so your system may ask for your password.
 
 If an update fails with a message that its signature did not match, do not retry. Download the release from GitHub instead.
 

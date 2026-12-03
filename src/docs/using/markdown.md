@@ -26,7 +26,7 @@ Cilica's editor formats Markdown as you type it, so you see the result and not t
 | Link to a note | `[[Title]]` | See [Links, tags and properties](/docs/using/links-tags-properties/). |
 | Tag | `#tag` | See [Links, tags and properties](/docs/using/links-tags-properties/). |
 | Image | Paste, drop or insert | See [Images](#images). |
-| Table | Paste Markdown | See [Tables](#tables). |
+| Table | A header row of cells, then <kbd>Enter</kbd> | Or use **Insert table**. See [Tables](#tables). |
 
 ## Format selected text
 
@@ -39,9 +39,14 @@ Select some text and a format bar appears under it. It has buttons for bold, ita
 | Strikethrough | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> |
 | Superscript | <kbd>Cmd</kbd>+<kbd>.</kbd> | <kbd>Ctrl</kbd>+<kbd>.</kbd> |
 | Subscript | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> |
-| Heading 1 | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>1</kbd> | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> |
-| Heading 2 | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>2</kbd> | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>2</kbd> |
+| Heading 1 to 6 | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>1</kbd> to <kbd>6</kbd> | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> to <kbd>6</kbd> |
 | Quote | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> |
+| Numbered list | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>7</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>7</kbd> |
+| Bullet list | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd> |
+| Task list | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>9</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>9</kbd> |
+| Code block | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>C</kbd> | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> |
+
+The same keys turn the format off again.
 
 ## Paste Markdown
 
@@ -83,10 +88,35 @@ To make a task list, start a bullet and type `[ ] ` or `[x] ` at the beginning o
 | Hotel | 180 |
 ```
 
-Tables have limits:
+### Make a table
 
-- There is no button or menu for inserting a table, or for adding and removing rows and columns. Tables arrive when you paste Markdown, import notes or ask Cilica to write one.
-- Columns cannot be resized.
+- Choose **Insert table** from the note's **More** menu, or press <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>T</kbd> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> on Windows and Linux). You get a header row and two empty rows.
+- Or type a header row, such as `| Item | Cost |`, and press <kbd>Enter</kbd>. A hint after the row says that <kbd>Enter</kbd> makes a table.
+- Or paste a Markdown table.
+
+### Work in a table
+
+Click in any cell to type in it. <kbd>Tab</kbd> moves to the next cell, and in the last cell it adds a row.
+
+While you work in a table, a bar opens under it:
+
+- **Filter rows** shows only the rows that contain every word you type. The header row always stays. Press <kbd>Esc</kbd> or choose **Clear** to show every row again. The bar counts the rows, for example "3 of 5 rows".
+- **Add row** adds a row at the end, and **Add column** adds a column at the right.
+
+Point at a column's header to show its menu. It can:
+
+- Sort the rows: **Sort A to Z** and **Sort Z to A**, or **Sort low to high** and **Sort high to low** for a column of numbers. Empty cells go last, and the header row stays on top.
+- Choose what shows under a column of numbers, under **Under the column**: **None**, **Sum**, **Avg**, **Min** or **Max**. It starts at **Sum** and counts only the rows the filter shows.
+- **Insert column left**, **Insert column right** and **Delete column**. Deleting the last column deletes the table.
+
+Sorting and adding or deleting rows and columns change the note, so <kbd>Cmd</kbd>+<kbd>Z</kbd> (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) undoes them. The filter and the figures under columns are only on your screen. They are not saved or synced, and they reset when you close the note.
+
+A column whose cells all hold numbers is set to the right. A table with more columns than fit scrolls sideways inside its box.
+
+### Limits
+
+- There is no button or menu item to delete a row. Ask Cilica to remove it.
+- Columns cannot be resized, and cells cannot be merged.
 
 ## Code blocks
 
@@ -98,7 +128,7 @@ print("hello")
 ```
 ````
 
-There is no language menu. The language comes from the name you type. Spelling is not checked inside code blocks.
+There is no language menu. The language comes from the name you type. With no name, or a name Cilica does not know, it guesses the language from the code. Spelling is not checked inside code blocks.
 
 ## Superscript and subscript
 
@@ -128,6 +158,8 @@ Images are the only kind of attachment a note can hold.
 - Paste an image.
 - Drop image files onto the note.
 - Choose **Insert image…** from the note's **More** menu, or press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> on Windows and Linux).
+
+Images are added in the desktop app. The [web editor](/docs/using/web-editor/) shows images that have synced, but cannot add new ones.
 
 If you paste text that contains an image from the web, Cilica downloads the image once and keeps its own copy.
 
@@ -180,11 +212,10 @@ These are not part of the editor:
 - Maths.
 - Footnotes.
 - Slash commands.
-- A menu for building tables.
 - Attachments other than images, such as PDFs or audio files.
 - Showing the full text of another note inside a note. An embed shows a short preview. See [Links, tags and properties](/docs/using/links-tags-properties/).
 
-When you import notes that use highlights or callouts, Cilica converts them to bold text. See [Import from other apps](/docs/using/import/).
+When you import notes that use highlights, Cilica makes the highlighted text bold. A callout becomes a quote whose first line is bold, for example **Warning: Check the dates**. See [Import from other apps](/docs/using/import/).
 
 ## Related
 

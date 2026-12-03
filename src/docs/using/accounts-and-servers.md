@@ -78,7 +78,7 @@ Settings walks you through the rest. Steps that do not apply to you are skipped.
 2. **Plan.** Only for a new Cilica Cloud account that has no plan with sync yet.
 3. **Encryption** or **Unlock.** On your first device Cilica makes your keys. On a later one you unlock it.
 4. **Recovery key.** On your first device, save the key Cilica shows you.
-5. **First sync.** Each note is encrypted before it leaves your computer. You can leave the page. Sync carries on in the background.
+5. **First sync.** Every note already on this computer is sent, and everything already in the account comes down. Each note is encrypted before it leaves your computer. You can leave the page. Sync carries on in the background.
 
 ## Sync
 
@@ -119,7 +119,9 @@ Note version history, Cilica activity, speech and voice models, the assistant's 
 
 Cilica signs you out of the old server first. Your notes stay on your computer.
 
-> **Note:** Cilica does not move the copy of your notes held on one server across to another.
+When you sign in to the new server and set up or unlock encryption there, the first sync encrypts every note on this computer and sends it to the new account, with its people, transcripts, tasks, conversations and synced settings. Your new account then holds the same notes this computer has.
+
+> **Note:** Only what is on this computer moves across. Anything that exists only on the old server, and never reached this computer, stays there. The copy on the old server stays there. Cilica does not delete it.
 
 ## Sign out
 

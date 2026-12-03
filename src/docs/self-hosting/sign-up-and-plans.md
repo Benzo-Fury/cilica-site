@@ -67,7 +67,7 @@ Deleting an organisation removes it and its plan. Members keep their accounts an
 
 ## Plans
 
-Plans are data, not code. A plan is a named bundle of feature switches and quotas. You define plans in the dashboard under Plans, or through the management API, and changes reach everyone on a plan at once.
+Plans are data, not code. A plan is a named bundle of feature switches and quotas. You define plans in the dashboard under Plans, or through the management API.
 
 ### Features
 
@@ -122,7 +122,7 @@ A grant of a plan to a person or an organisation is called an entitlement.
 - **To an organisation:** open it under Organisations and use **Give a plan**.
 - **From another system:** the management API's `entitlements.grant` operation. A billing service uses it to keep the end date current.
 
-An entitlement can also carry overrides, which change single features or quotas for that one person or organisation, and its own grace period.
+An entitlement can also carry overrides, which change single features or quotas for that one person or organisation, and its own grace period. The dashboard sets only the plan and the end date. Set overrides and the grace period through the management API's `entitlements.grant` operation (`overrides` and `graceDays`).
 
 A person's effective plan is worked out from their own entitlements and those of their organisations:
 
@@ -130,11 +130,11 @@ A person's effective plan is worked out from their own entitlements and those of
 2. Overrides on that entitlement apply on top.
 3. Each add-on then stacks on top.
 
-Devices pick up a change within seconds.
+When you give or remove an entitlement, or change a plan that someone holds through an entitlement, the server tells their signed-in devices at once. Two changes don't reach devices straight away: editing the default plan, for people who get it because they have no entitlement, and choosing a different default plan. Their devices pick those up the next time the app asks about the account, such as when it starts. The server itself enforces every change from the next request.
 
 ### Add-ons
 
-An add-on is a plan marked to stack on a base plan instead of replacing it. Tick that option when you create the plan.
+An add-on is a plan marked to stack on a base plan instead of replacing it. Turn on **Add-on** when you create the plan.
 
 - An add-on only turns features on. It never turns one off.
 - Its quotas are added to the base plan's. A quota with no limit in the base plan stays without a limit.

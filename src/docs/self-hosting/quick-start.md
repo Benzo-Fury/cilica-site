@@ -15,7 +15,7 @@ You need Docker with Compose, Git, and a host name for the server such as `notes
 
    ```bash
    git clone https://github.com/CilicaApp/server.git
-   cd cilica-server
+   cd server
    ```
 
 2. Copy the example environment file.
@@ -24,21 +24,20 @@ You need Docker with Compose, Git, and a host name for the server such as `notes
    cp .env.example .env
    ```
 
-3. Open `.env` and set these four values.
+3. Open `.env` and set these three values.
 
    ```ini
-   NODE_ENV=production
    CILICA_PUBLIC_URL=https://notes.example.com
    CILICA_LOG_LEVEL=info
    POSTGRES_PASSWORD=choose-a-long-random-password
    ```
 
-   - `NODE_ENV=production` matters. The example file is written for development, where `https` is not enforced and unsent emails, sign-in links included, are printed to the console.
-   - `CILICA_PUBLIC_URL` is the address people will use. It must start with `https://` in production. Use a host name of its own, not a path under another site.
+   - `CILICA_PUBLIC_URL` is the address people will use. It must start with `https://`, or the server won't start. Use a host name of its own, not a path under another site.
+   - `CILICA_LOG_LEVEL=info` replaces the example file's `debug`, which is meant for development.
    - `POSTGRES_PASSWORD` becomes part of the database address, so use letters and numbers only.
-   - Leave `DATABASE_URL` as it is. The Compose file sets the real one for the server.
+   - Leave `NODE_ENV` and `DATABASE_URL` as they are. The Compose file always runs the server in production, whatever `.env` says, and sets the real database address itself.
 
-4. Make a master key. The first run of this command builds the image, which takes a while.
+4. Make a master key. The first run of this command builds the image, which takes a while. It also starts the database container.
 
    ```bash
    docker compose run --rm server keygen
@@ -73,9 +72,11 @@ You need Docker with Compose, Git, and a host name for the server such as `notes
 | `server` | The Cilica server, listening on `127.0.0.1:8080` | The `blobs` volume, mounted at `/data` |
 | `db` | PostgreSQL, from the `postgres:18` image | The `database` volume |
 
-The server applies its database migrations each time it starts. Both services restart by themselves unless you stop them.
+The server applies its database migrations each time it starts. Both services restart by themselves unless you stop them. When you stop the server, it finishes work in progress before it exits. Keep the `stop_grace_period` in `compose.yaml` so Docker gives it time to do that: Docker's own default is 10 seconds.
 
 The server is published only on `127.0.0.1`, so nothing outside the machine can reach it yet. That is on purpose: it has no TLS of its own.
+
+The web editor and remote scheduled tasks are optional parts with their own steps. See [Optional parts](/docs/self-hosting/optional-parts/).
 
 ## Next steps
 

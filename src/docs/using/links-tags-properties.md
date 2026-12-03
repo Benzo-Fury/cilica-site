@@ -24,9 +24,12 @@ If no note has the title you typed, the list offers to link it anyway, marked "N
 | `[[Title]]` | Links to the note called "Title". |
 | `[[Title\|shown text]]` | Links to "Title" and shows other words. |
 | `[[Title#Heading]]` | Links to a heading in the note. It is shown as "Title › Heading". |
+| `[[Title#^block]]` | A block link from Obsidian. Cilica counts it as a link to the note. |
 | `[[folder/Title.md]]` | Links to "Title". This form is common in notes that come from other apps. |
 | `[text](Title.md)` | A Markdown link to a note. |
 | `![[Title]]` | Embeds the note. See [Embed a note](#embed-a-note). |
+
+Links inside code and inside Obsidian-style `%%comments%%` do not count as links.
 
 ### Use a link
 
@@ -59,6 +62,8 @@ Up to three suggested links appear as pills beside the note's date and category.
 - Accept a suggestion and Cilica records the link in the note's `related` property. The text of your note is not changed.
 - Dismiss it with **Not related** and Cilica records the title in the `unrelated` property, so it is not suggested again.
 
+Suggested link pills appear in the desktop app only. The [web editor](/docs/using/web-editor/) shows **Connections** but not these pills.
+
 ## See what links to a note
 
 There is no page called backlinks. Look under the note for **Connections**, which appears once a note has a link, tag or mention.
@@ -75,7 +80,7 @@ When you rename a note, Cilica rewrites links to it in your other notes, so `[[O
 
 Two exceptions:
 
-- Links inside code blocks are left alone.
+- Links inside code blocks and inside `%%comments%%` are left alone.
 - Nothing is rewritten if another note still has the old title, because those links may be meant for it.
 
 ## Tags
@@ -91,7 +96,7 @@ Type `#` and a word to make a tag: `#pricing`.
 
 Tags stay as plain text in your Markdown. Cilica styles them and leaves them out of the spelling check.
 
-- Click a tag to open the graph focused on it.
+- <kbd>Cmd</kbd>-click a tag (<kbd>Ctrl</kbd>-click on Windows and Linux) to open the graph focused on it.
 - Search by tag with `#pricing` or `tag:pricing` in the command palette. See [Search your notes](/docs/using/search/).
 
 There is no separate tag list or tag manager.
@@ -121,7 +126,7 @@ Cilica reads and writes four keys:
 
 Every other key is kept exactly as written. In the example above, `status` is left alone.
 
-> **Note:** Because the editor hides the block, you cannot type properties into a note directly. They arrive with imported or pasted notes, or when you accept or dismiss a suggested link. Cilica, the assistant, keeps them when it edits a note.
+> **Note:** Because the editor hides the block, you cannot type properties into a note directly. Pasting a `---` block into the editor does not add properties either: it becomes a horizontal rule and text. Properties arrive with notes you import, including Markdown pasted on the **Import** page, and when you accept or dismiss a suggested link. Cilica, the assistant, keeps them when it edits a note.
 
 ## Related
 

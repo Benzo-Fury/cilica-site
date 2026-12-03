@@ -133,6 +133,8 @@ A device marked **Not approved by you** was not approved by any of your devices.
 
 The device is signed out, and Cilica changes your encryption key so that device cannot read anything new. Notes already on it stay there. To use it again, approve it from one of your devices or use your recovery key.
 
+On some older accounts, removing a device also retires the recovery key. Settings then shows **Save your recovery key** next to End-to-end encryption. Click **Make a recovery key** and save the new one as above.
+
 You can only remove devices from the desktop app. In the web editor, signing out removes that browser.
 
 ### When one device holds the only keys
@@ -167,6 +169,8 @@ Starting over deletes the encrypted data on the server so that you can begin aga
 6. Click **Delete my notes and start over**.
 
 The server emails you to say this happened. Go back to Cilica and it makes new keys. This time, save the recovery key and add a passkey.
+
+Starting over deletes the copy on the server only. Notes already on your computers stay on them.
 
 Your other devices then show **Started over**, with a **Continue** button to make new keys. If you see that and did not start over yourself, change your password.
 

@@ -9,11 +9,11 @@ The server reads its start-up configuration from environment variables. Everythi
 
 | Install path | Where to set them |
 | --- | --- |
-| Docker Compose | The `.env` file next to `compose.yaml`. Compose passes it to the server through `env_file`. `compose.yaml` builds `DATABASE_URL` itself from `POSTGRES_PASSWORD`, so you don't set `DATABASE_URL` in `.env`. |
-| Single binary | The environment of the `cilica-server` process, for example the environment file of your service manager. |
+| Docker Compose | The `.env` file next to `compose.yaml`. Compose passes it to the server through `env_file`. `compose.yaml` builds `DATABASE_URL` itself from `POSTGRES_PASSWORD`, so you don't set `DATABASE_URL` in `.env`. It also sets `NODE_ENV=production`, whatever `.env` says. |
+| Single binary | The environment of the `cilica-server` process, for example the environment file of your service manager. The binary also reads a `.env` file in the folder it starts in. A variable set in the environment wins over the same one in `.env`. |
 | From source | The `.env` file in the checkout. Bun loads it when the server starts. |
 
-> **Warning:** `.env.example` is written for local development. It sets `NODE_ENV=development` and `CILICA_LOG_LEVEL=debug`. On a real server, remove both lines or set `NODE_ENV=production`. In development mode the server doesn't insist on https, and with the `log` email transport it prints whole emails, sign-in links included, to the log.
+> **Warning:** `.env.example` is written for local development. It sets `NODE_ENV=development`, `CILICA_LOG_LEVEL=debug` and an `http://localhost` address. On a real server, set `CILICA_PUBLIC_URL` to your `https://` address and remove `CILICA_LOG_LEVEL=debug`. Outside Docker Compose, also remove `NODE_ENV=development` or set it to `production`. In development mode the server doesn't insist on https, and with the `log` email transport it prints whole emails, sign-in links included, to the log.
 
 ## When the configuration is wrong
 
@@ -95,7 +95,12 @@ See [Admin dashboard](/docs/self-hosting/admin-dashboard/).
 | --- | --- | --- | --- |
 | `CILICA_WEB_EDITOR_DIR` | the build inside the binary, if there is one | No | A folder holding the web editor's build, served at `/app`. Wins over a build inside the binary. |
 
-`CILICA_WEB_EDITOR_BUILD` is read only when you build the single binary, not when the server runs. It names the web editor build to put inside the binary (default `web-editor/`). See [Optional parts](/docs/self-hosting/optional-parts/).
+Two variables are read only when you build the binary with `bun run build`, not when the server runs:
+
+- `CILICA_WEB_EDITOR_BUILD` names a web editor build to put inside the binary instead of the release pinned in `web-editor.lock.json`.
+- `GITHUB_TOKEN`, if set, is sent to GitHub when the build downloads the pinned release, for higher rate limits.
+
+See [Optional parts](/docs/self-hosting/optional-parts/).
 
 ## Task runner
 

@@ -17,8 +17,8 @@ Two things must be shared before a second node can join:
 
 | Need | Why | How |
 | --- | --- | --- |
-| Valkey | Live updates have to reach devices connected to other nodes, and each rate limit has to count once across all nodes, sign-in limits included. | Set `VALKEY_URL` on every node. Any Redis-compatible server works. |
-| S3 storage | Disk storage belongs to one machine. A file uploaded to one node would be missing on the others. | Set `CILICA_STORAGE=s3` and the `S3_*` variables on every node. |
+| Valkey | Live updates have to reach devices connected to other nodes, and each rate limit has to count once across all nodes, sign-in limits included. | Set `VALKEY_URL` on every node. |
+| S3 storage | Disk storage belongs to one machine. A file uploaded to one node would be missing on the others. | Set `CILICA_STORAGE=s3` and the `S3_*` variables on every node. For the web editor, give the bucket a CORS rule that allows `GET` from your public address. See [Requirements](/docs/self-hosting/requirements/). |
 
 Every node also needs the same `DATABASE_URL`, `CILICA_PUBLIC_URL` and `CILICA_MASTER_KEY`.
 
@@ -39,7 +39,9 @@ Runtime settings need no extra setup. A change made on one node reaches the othe
 | `worker` | Runs background jobs: sending email, delivering webhooks, housekeeping and erasing deleted accounts. |
 | `tasks` | Starts people's server-run scheduled tasks every minute and runs each one in a `cilica-task-runner` process. |
 
-`api` and `realtime` share one listener on `CILICA_PORT`. A node with only `realtime` answers WebSocket upgrades and `/healthz` and nothing else, so your load balancer must send the two WebSocket paths to `realtime` nodes and everything else to `api` nodes. If every public node runs both roles, no routing is needed.
+`api` and `realtime` share one listener on `CILICA_PORT`. A node with only `realtime` answers WebSocket upgrades and `/healthz` and nothing else. A node with only `api` answers a WebSocket upgrade with `404`. So your load balancer must send the two WebSocket paths to `realtime` nodes and everything else to `api` nodes. If every public node runs both roles, no routing is needed.
+
+No sticky sessions are needed. A device gets a short-lived, signed ticket from any `api` node and can open its WebSocket on any `realtime` node.
 
 A few rules:
 
@@ -72,13 +74,13 @@ Use an internal address, not the public one.
 
 ## Read replica
 
-Set `DATABASE_REPLICA_URL` to a PostgreSQL read replica and the server sends reads that can be slightly out of date to it, such as lists in the dashboard. Writes and anything that must be current still go to the primary. Each node opens a pool of `DATABASE_POOL_SIZE` connections (default 20) to the primary and another to the replica, so count both against your database's connection limit.
+Set `DATABASE_REPLICA_URL` to a PostgreSQL read replica and the server sends reads that can be slightly out of date to it: lists and usage figures in the dashboard, each person's plan when a request checks it, and the providers and models on offer. Writes and anything that must be current still go to the primary. Keep the replica's lag low, because a plan or provider change takes effect only once the replica has it. Each node opens a pool of `DATABASE_POOL_SIZE` connections (default 20) to the primary and another to the replica, so count both against your database's connection limit.
 
 The replica is optional. Add it when the primary is busy with reads, not before.
 
 ## Upgrades with several nodes
 
-Migrations run under a lock, so when nodes start together exactly one applies them. Migrations only add to the database, so old and new nodes can run side by side while you restart them in turn. See [Upgrade the server](/docs/self-hosting/upgrade/).
+Migrations run under a lock, so when nodes start together exactly one applies them. Most migrations only add to the database, but some remove what the new version no longer uses, so an old node isn't guaranteed to keep working once a new one has migrated. Replace all nodes in one go rather than over a long period. See [Upgrade the server](/docs/self-hosting/upgrade/).
 
 The exception is a master key rotation: restart every node together. See [Master key](/docs/self-hosting/master-key/).
 
@@ -87,11 +89,11 @@ The exception is a master key rotation: restart every node together. See [Master
 On `SIGTERM` or `SIGINT` a node finishes what it is doing before it exits:
 
 1. Each live connection is told to reconnect, after a random pause of up to 5 seconds so devices don't all arrive at another node at once. Then the connection is closed.
-2. The node stops taking new requests.
-3. Background jobs in progress get up to 30 seconds to finish. Jobs that don't finish are picked up again later.
-4. Database connections close once their queries are done.
+2. The node stops taking new requests and lets the ones in progress finish.
+3. Background jobs in progress get up to 30 seconds to finish. A job that doesn't finish runs again on a worker once its lease runs out.
+4. Database connections close once their queries are done, waiting up to 10 seconds.
 
-Give the process enough time to do this before your service manager or orchestrator kills it. A little over 30 seconds is enough.
+Give the process about 45 seconds before your service manager or orchestrator kills it. The repository's `compose.yaml` sets `stop_grace_period: 45s` for this. Docker's own default is 10 seconds, so set a longer one wherever you run the image yourself. A reply from a model that is still streaming when the time runs out is cut off.
 
 ## A separate dashboard port
 

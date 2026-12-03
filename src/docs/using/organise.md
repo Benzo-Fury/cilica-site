@@ -100,7 +100,7 @@ Version history is in the desktop app only, and it stays on the computer where t
 
 ## Trash
 
-Moving a note to Trash does not delete it straight away. Notes stay in Trash for 30 days, then they are deleted for good.
+Moving a note to Trash does not delete it straight away. Notes stay in Trash for 30 days, then they are deleted for good. The clean-up runs while Cilica is open on a computer, so a note can stay a little longer than 30 days.
 
 ### Move a note to Trash
 
@@ -132,6 +132,10 @@ You can select several notes, as in the sidebar, and restore or delete them toge
 ## Where Cilica activity is
 
 **Cilica activity** lists everything the assistant read or changed, with an **Undo** while it still applies. Like Trash, it is not in the sidebar. Open **Settings** and choose **Cilica activity** at the foot of the page list, or run **Open Cilica activity** from the command palette. See [Review and undo changes](/docs/using/review-and-undo/).
+
+## In the web editor
+
+The [web editor](/docs/using/web-editor/) has the same sidebar, categories, moving, renaming and Trash. It has no version history, and the sidebar shows no **Scheduled tasks** or **Saved people**, because those live on your computers. Trash is emptied of old notes by Cilica on one of your computers, not by the browser.
 
 ## What does not exist
 

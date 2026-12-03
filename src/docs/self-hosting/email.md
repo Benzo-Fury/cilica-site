@@ -118,8 +118,11 @@ The dashboard has no test button, so send yourself a real email.
 
 1. Save the email settings.
 2. Open `https://<your server>/signin` in a private browser window.
-3. Enter the owner's email address and choose **Email me a sign-in link**.
-4. Check the inbox. The link works once, for 10 minutes.
+3. Enter the owner's email address and select **Continue**.
+4. On the password screen, select **Email me a sign-in link** instead of entering the password.
+5. Check the inbox. The link works once, for 10 minutes.
+
+If you turned password sign-in off, the first screen's button already reads **Email me a sign-in link**.
 
 To check delivery to someone else's address, create an account for a second address you own under People, with **Email a sign-in link** ticked.
 
@@ -128,8 +131,9 @@ To check delivery to someone else's address, create an account for a second addr
 Email is sent by a background job, so a failure does not show on the page you were on.
 
 1. Check the spam folder.
-2. Open Activity in the dashboard and choose the **Jobs** tab. A failed email shows there with the reason. The server tries each email up to 8 times, with a growing wait between tries, before it gives up.
-3. Fix the cause, then retry the failed job from the same page.
+2. Wait a few minutes. The server tries each email up to 8 times, with a growing wait between tries, before it gives up.
+3. Open Activity in the dashboard and choose the **Jobs** tab. An email that used every try is listed under failed jobs, with the reason in the **Last error** column.
+4. Fix the cause, then retry the failed job from the same page.
 
 Common reasons, in the server's own words:
 

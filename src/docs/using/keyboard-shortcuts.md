@@ -27,6 +27,7 @@ To see your current shortcuts inside Cilica, press <kbd>Cmd</kbd>+<kbd>/</kbd>, 
 | New category | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> | Anywhere in Cilica |
 | Find in note | <kbd>Cmd</kbd>+<kbd>F</kbd> | <kbd>Ctrl</kbd>+<kbd>F</kbd> | While a note is open |
 | Insert image | <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> | While a note is open |
+| Insert table | <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>T</kbd> | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> | While a note is open |
 | Swap Notes and Transcript | <kbd>Cmd</kbd>+<kbd>E</kbd> | <kbd>Ctrl</kbd>+<kbd>E</kbd> | While a note is open |
 | Move note to Trash | <kbd>Cmd</kbd>+<kbd>Backspace</kbd> | <kbd>Ctrl</kbd>+<kbd>Backspace</kbd> | While a note is open, and not while typing in a text field |
 
@@ -71,7 +72,7 @@ Pick different keys for it on the Keybinds page.
 
 ## Actions with no default key
 
-These actions have no key until you give them one. You can also run each from the command palette.
+These actions have no key until you give them one. You can also run each from the command palette. **Show note history** is listed there only while a note is open.
 
 | Action | Group |
 | --- | --- |

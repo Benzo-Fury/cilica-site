@@ -31,6 +31,8 @@ This page is a summary. The [licence text in the server repository](https://gith
 
 The limit counts the people who work for your company, not the accounts on your server. Employees and independent contractors both count. So do the people in affiliates: companies yours controls, is controlled by, or shares an owner with.
 
+The dashboard's **System** page shows the number of accounts on the server next to the limit of 10. Treat that as a reminder only: what the licence counts is the people who work for your company.
+
 ### Growing past 10
 
 If your company was covered as a small organisation and grows past 10 people, you may keep using the server for 60 days from the day it first did. By the end of that time you need a commercial licence, or you stop using the server for your company.

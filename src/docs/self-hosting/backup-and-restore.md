@@ -21,17 +21,23 @@ The server keeps nothing anywhere else.
 
 People's notes are not affected. Their keys live on their devices, never on the server, and the master key has nothing to do with them.
 
-What the server can no longer open:
+What the server can no longer open, and what you do about each:
 
-- AI and transcription provider keys.
-- The SMTP address and the email API key.
-- Webhook secrets and API key signing secrets.
-- The task runner's identity. Every server-run task has to be handed over again by its owner.
-- Emails waiting to be sent.
-- People's two-factor secrets and backup codes.
-- Every session. Everyone signs in again.
+| Lost | What to do |
+| --- | --- |
+| AI and transcription provider keys | Enter each key again on **Services**. |
+| The SMTP address and the email API key | Enter them again in Settings › Email, unless environment variables set them. |
+| Webhook secrets | Rotate each endpoint's secret on **Developers** and give the new one to the receiver. |
+| Signing secrets of API keys that require signed requests | Create new keys and revoke the old ones. |
+| The task runner's identity | Give the runner a new key on **Services**, section **Remote tasks**. Every server-run task then waits until its owner allows it again. |
+| Emails waiting to be sent | Nothing. They are gone; people ask for a new link. |
+| People's two-factor secrets and backup codes | Reset two-factor for each person on **People**. They can set it up again in the app. |
 
-Provider keys, email credentials and webhook secrets can be entered or rotated again in the dashboard, but it is a lot of work, and the rest can't be brought back. Back the key up.
+Browsers are signed out too, because their session cookies are signed with a key derived from the master key. Desktop apps stay signed in.
+
+Admins need to get into the dashboard to do any of this. An admin whose account has a passkey can still sign in with it, but one who relies on an authenticator app can't get past the code step. Make sure at least one owner has a passkey.
+
+All of this is a lot of work. Back the key up.
 
 ## What a backup contains
 
@@ -47,13 +53,13 @@ These commands are examples for the `compose.yaml` that ships with the server. A
    ```bash
    docker compose exec -T db pg_dump -U cilica -Fc cilica > cilica-db.dump
    ```
-2. Copy the file storage out of the `blobs` volume:
+2. Pack the file storage in the `blobs` volume into an archive on the host. The server's image has no shell, so this borrows its volume from a small helper container:
    ```bash
-   docker compose cp server:/data/blobs ./cilica-blobs
+   docker run --rm --volumes-from "$(docker compose ps -aq server)" -v "$PWD":/backup alpine tar czf /backup/cilica-blobs.tar.gz -C /data blobs
    ```
 3. Store `CILICA_MASTER_KEY` from `.env` in a separate, safe place. You only need to do this once, and again after each rotation.
 
-For a copy where the database and the files match exactly, stop the server first so nothing changes in between, and start it again afterwards:
+While the server runs, it can replace or delete files between the two steps, so a live backup may lack a few files that the dump still mentions. For a copy where the database and the files match exactly, stop the server first so nothing changes in between, and start it again afterwards:
 
 ```bash
 docker compose stop server
@@ -78,7 +84,7 @@ With S3 storage there is no `blobs` folder to copy. Back up the bucket with your
 A restore puts all three parts back, on the same machine or a new one.
 
 1. Install the same version of the server that made the backup, or a newer one. Don't start it yet.
-2. Set `CILICA_MASTER_KEY` to the key from your backup. Set `CILICA_PUBLIC_URL` to the same address as before: passkeys and the links in the app are tied to it.
+2. Set `CILICA_MASTER_KEY` to the key from your backup. Set `CILICA_PUBLIC_URL` to the same address as before: passkeys belong to its host name, and people's apps are connected to that address.
 3. Restore the database into an empty PostgreSQL database. For the Compose install, start only the database, then restore:
    ```bash
    docker compose up -d db
@@ -86,7 +92,13 @@ A restore puts all three parts back, on the same machine or a new one.
    ```bash
    docker compose exec -T db pg_restore -U cilica -d cilica --clean --if-exists < cilica-db.dump
    ```
-4. Put the files back where `CILICA_STORAGE_DIR` points (the `blobs` volume in Compose), or point the server at the restored bucket. The server's user must be able to read and write them.
+4. Put the files back where `CILICA_STORAGE_DIR` points, or point the server at the restored bucket. The user the server runs as must own them. For the Compose install, create the server's container without starting it, then unpack the archive into its volume and hand the files to the server's user (uid `65532` in the image):
+   ```bash
+   docker compose create server
+   ```
+   ```bash
+   docker run --rm --volumes-from "$(docker compose ps -aq server)" -v "$PWD":/backup alpine sh -c 'tar xzf /backup/cilica-blobs.tar.gz -C /data && chown -R 65532:65532 /data/blobs'
+   ```
 5. Start the server. If it is a newer version, it applies its migrations on start.
 6. Open the dashboard's **System** page and check that the database answers and every service is healthy.
 7. Open the app on one device and confirm it syncs.

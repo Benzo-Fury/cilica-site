@@ -76,7 +76,7 @@ laptop | New device | Now holds the account's keys
 
 Someone who has lost every device, their recovery key and their passkeys can start over: the server deletes everything encrypted for that account and the person makes new keys. The account stays. No admin can do this for them, and no admin can recover their notes.
 
-Removing a device moves the account to new keys, and every shared note the account is in is marked for a new key too.
+Removing a device moves the account to new keys: the device that removes it makes the new keys and hands them to the account's other devices in the same step. Every shared note the account is in is then marked for a new key, which the note owner's next device online makes. When a passkey is removed in the web editor, which can't make new keys, the server marks the account and the next desktop device online does it.
 
 ## What a malicious server could do
 
@@ -100,7 +100,7 @@ The web editor is the desktop app's code running in a browser, and the server de
 
 ## The three opt-in exceptions
 
-Three features send content through the server in the clear. Each is off until an admin sets it up and a person chooses to use it. None of them changes what is stored: sync and sharing stay end-to-end encrypted.
+Three features send content through the server in the clear. None works until an admin sets it up: a model provider for the first and third, a transcription provider for the second, and the task runner for the third. Once set up, each is on for every plan that includes it, and the default plan includes all three. Even then, nothing passes through until a person chooses the feature in the app. None of them changes what is stored: sync and sharing stay end-to-end encrypted.
 
 ### The server as AI provider
 
@@ -144,7 +144,7 @@ Every change made through the dashboard or the management API is written to the 
 ## Browser protections
 
 - **Cross-site requests.** A request that changes something and carries a cookie must come from the server's own pages. The server checks its origin. Requests from the desktop app carry a token, not a cookie, and are not affected.
-- **Content Security Policy.** Every page allows scripts, styles, fonts and connections from the server itself only, and can't be framed. The web editor adds a per-response style nonce, Trusted Types and cross-origin isolation.
+- **Content Security Policy.** Every page loads scripts, styles and fonts from the server itself only, connects only to the server, and can't be framed. Images and fonts may also be inline data. The web editor adds a per-response style nonce, Trusted Types and cross-origin isolation. It also allows WebAssembly compiled from its own scripts, its WebSocket to the server and, with S3 storage, downloads from the bucket.
 - **Transport.** When the public address is `https`, the server sends HSTS for two years, subdomains included.
 - **No third parties.** No page loads anything from another site. Fonts and icons are served by the server.
 
@@ -167,7 +167,7 @@ Rate limits, API key allowlists and the audit log use each request's client addr
 
 ## No telemetry
 
-The server never phones home. It sends no usage data, has no licence server to contact and makes no outgoing requests except the ones you configure: your database and storage, your email provider, your AI and transcription providers, and your webhook receivers.
+The server never phones home. It sends no usage data, has no licence server to contact and makes no outgoing requests except the ones you configure: your database, Valkey and S3 storage if you use them, your email provider, your AI and transcription providers, and your webhook receivers.
 
 ## The formats
 

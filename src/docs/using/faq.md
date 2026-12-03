@@ -20,7 +20,7 @@ Some things you can add have their own cost, paid to whoever provides them:
 
 The desktop app is open source under the GNU AGPL v3. You can use it, change it and share it, including at work. If you share a changed version, or run one for other people over a network, you must publish your source under the same licence.
 
-The server, which provides sync and team features, is not open source. It is source-available under the Cilica Server License: free for individuals, non-profits and organisations of up to 10 people, with a commercial licence for larger organisations. See the [server licence](/docs/self-hosting/licence/).
+The server, which provides sync and team features, is not open source. It is source-available under the Cilica Server License. It is free for personal use, for organisations of up to 10 people, and for charities, non-profit schools and universities and public research organisations. Larger companies need a commercial licence. See the [server licence](/docs/self-hosting/licence/).
 
 The app's code is at [github.com/CilicaApp/client](https://github.com/CilicaApp/client).
 
@@ -28,7 +28,7 @@ The app's code is at [github.com/CilicaApp/client](https://github.com/CilicaApp/
 
 Yes. Notes, search, recording and transcription with a local speech model all work with no connection. Speech models download once and then work offline.
 
-Three things need a connection: a cloud model for Cilica, the assistant, a cloud transcription service, and sync. If you are signed in to a server and go offline, your changes are kept and sync when you are back. With a local model through Ollama, the assistant works offline too.
+Three things need a connection: Cilica, the assistant, when it uses a cloud model; a cloud transcription service; and sync. If you are signed in to a server and go offline, your changes are kept and sync when you are back. With Ollama running a model on your computer, the assistant works offline too.
 
 ### Do I need an account?
 

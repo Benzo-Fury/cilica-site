@@ -106,11 +106,13 @@ Once the meeting is finished, you can move part of a line:
 1. Select the words in the transcript.
 2. In the **Who said this?** box, pick who said them.
 
-Only those words move, and the lines they were in are split. If the person is saved, Cilica learns their voice from those words too. A notification offers **Undo**.
+Only those words move, and the lines they were in are split. If the person is saved, Cilica learns their voice from those words too. A notification offers **Undo**, which also takes back what Cilica learnt. You can undo only while the notification shows.
 
 ### One person saved twice
 
-Open one of the two people, open the **⋯** menu and choose **Merge into**, then pick the other. Their meetings and what Cilica learnt of their voice are combined. Cilica suggests a merge by itself when two saved people have similar names.
+Open one of the two people, open the **⋯** menu and choose **Merge into**, then pick the other. Their meetings and what Cilica learnt of their voice are combined. A merge cannot be undone.
+
+Cilica suggests a merge on a person's page when another saved person looks like the same one: "Sam" and "Sam Lee", for example.
 
 ### A meeting that taught Cilica badly
 
@@ -138,7 +140,7 @@ When you share a note, the people you share it with see speaker names in the tra
 2. Click **Delete {name}**, or open the **⋯** menu and choose **Delete {name}…**.
 3. Confirm.
 
-The person and their voiceprint are deleted. In the meetings they were in, they go back to being **Person 1**, **Person 2** and so on. The transcripts stay.
+The person and their voiceprint are deleted. In the meetings they were in, their speakers go back to the label they had before you named them, usually **Person 1**, **Person 2** and so on. The transcripts stay, and so do names already written into meeting notes.
 
 > **Warning:** Deleting a person cannot be undone. To stop Cilica recognising someone while keeping their name on past meetings, use **Forget voice** instead.
 

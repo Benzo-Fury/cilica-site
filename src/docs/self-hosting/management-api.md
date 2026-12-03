@@ -41,7 +41,7 @@ Each key can be limited in four ways:
 
 | Limit | What it does |
 | --- | --- |
-| Scopes | What the key may do. At least one. |
+| Scopes | What the key may do. At least one, and only scopes the person or key creating it holds. |
 | Expiry | A date and time after which the key stops working. |
 | IP allowlist | Up to 50 addresses or ranges, such as `203.0.113.0/24`. Empty means anywhere. |
 | Signed requests | Every request must also carry a signature (see below). |
@@ -57,7 +57,7 @@ To rotate a key, make a new one, switch your system to it, then revoke the old o
 | Scope | Allows |
 | --- | --- |
 | `accounts:read` | Read accounts, their devices, sessions and server-run tasks, and the server overview. |
-| `accounts:write` | Create, rename, suspend, restore, sign out and delete accounts. |
+| `accounts:write` | Create, rename, suspend, restore, sign out and delete accounts. Creating an account with an admin role, or changing an admin's account, also needs `admins:manage`. |
 | `organizations:read` | Read organisations and their members. |
 | `organizations:write` | Create and delete organisations, add and remove members. |
 | `plans:read` | Read plans and add-ons. |
@@ -175,20 +175,22 @@ Endpoints must use `https` and resolve to a public address. The server checks th
 
 | Event | Sent when |
 | --- | --- |
-| `account.created` | An account is created. Includes the email address. |
-| `account.suspended` | An account is suspended. |
-| `account.restored` | A suspension is lifted. |
-| `account.deleted` | An account's data has been erased. |
-| `organization.member_added` | Someone joins an organisation. |
-| `organization.member_removed` | Someone leaves an organisation. |
-| `entitlement.changed` | A plan is granted or removed. |
+| `account.created` | An account is created, however it was made: sign-up, first-run setup, the dashboard or the API. Includes the email address. |
+| `account.suspended` | An admin or the API suspends an account. |
+| `account.restored` | An admin or the API lifts a suspension. |
+| `account.deleted` | A deleted account's data has been erased. |
+| `organization.member_added` | An admin or the API adds someone to an organisation. |
+| `organization.member_removed` | An admin or the API removes someone from an organisation. |
+| `entitlement.changed` | A plan is granted to or removed from an account or organisation (`action` is `granted` or `revoked`). Also sent for every holder of a plan, with `action: "granted"`, when that plan is changed or archived. |
 | `usage.threshold_reached` | An account reaches 80% or 100% of a monthly quota. Sent once per threshold per month. |
-| `share.created` | A note is shared. |
-| `share.deleted` | A shared note stops being shared. |
-| `link.created` | A shared link is turned on. |
-| `link.disabled` | A shared link is turned off by its owner. |
+| `share.created` | A note is shared for the first time. |
+| `share.deleted` | A note's owner stops sharing it. |
+| `link.created` | A note's owner turns its shared link on. |
+| `link.disabled` | A note's owner turns its shared link off. |
 | `link.revoked` | An admin revokes a shared link. |
-| `remote_task.run_failed` | A server-run task fails. |
+| `remote_task.run_failed` | A run of a server-run task fails. |
+
+Turning a feature off in Settings, such as shared links, doesn't send events for the notes and links it affects.
 
 ### Payload
 
@@ -201,7 +203,7 @@ Every delivery is a `POST` with a JSON body. Payloads carry ids and metadata, ne
   "createdAt": "2026-12-01T09:30:00.000Z",
   "data": {
     "accountId": "…",
-    "feature": "…",
+    "feature": "ai",
     "period": "2026-12",
     "percent": 80,
     "used": 800,
@@ -209,6 +211,8 @@ Every delivery is a `POST` with a JSON body. Payloads carry ids and metadata, ne
   }
 }
 ```
+
+In `usage.threshold_reached`, `feature` is `ai` or `transcription`. `used` and `quota` are credits for `ai` and seconds for `transcription`.
 
 When several endpoints subscribe to an event, each gets the same `id`, so you can ignore one you have already handled.
 
@@ -228,7 +232,7 @@ The HMAC key is the secret without its `whsec_` prefix, decoded from base64. Sig
 
 Answer with any `2xx` status within 10 seconds to accept a delivery. Anything else is retried with growing pauses, up to 12 attempts over roughly 35 to 70 minutes. After that the delivery is marked failed.
 
-The delivery log on **Developers** shows each delivery's attempts, last status and last error. You can send any delivery again from there, or with `POST /webhook-deliveries/{id}/replay`. A replayed delivery keeps its event id.
+The delivery log on **Developers** shows each delivery's attempts, last status and last error. You can send any delivery again from there, or with `POST /webhook-deliveries/{id}/replay`. A replayed delivery keeps its event id and payload, with a new timestamp and signature.
 
 ### Rotate a secret
 

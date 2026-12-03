@@ -8,8 +8,9 @@ Upgrading means building the newer version from your checkout and restarting. Th
 ## Before you start
 
 - **Back up.** Follow [Back up and restore](/docs/self-hosting/backup-and-restore/). Database changes are applied in one direction only. The only way back to the old version is to restore the backup you took before upgrading.
-- **Read what changed** in the server repository between your version and the new one.
-- **Rebuild the optional parts too.** If you installed the web editor or the task runner, they are built from the Cilica app repository. Update that checkout and rebuild them with the server. See [Optional parts](/docs/self-hosting/optional-parts/).
+- **Read what changed** in the [server repository](https://github.com/CilicaApp/server) between your version and the new one.
+- **Rebuild the optional parts too.** A web editor pinned in the server repository comes with the new version by itself. If you built the web editor yourself, or installed the task runner, update your checkout of the Cilica app repository and rebuild them with the server. See [Optional parts](/docs/self-hosting/optional-parts/).
+- **Re-seal before rotating the master key.** If you also plan to rotate the master key, upgrade first and let the server run for at least an hour, so its hourly re-seal job moves older sign-in values onto the current format. See [Master key](/docs/self-hosting/master-key/).
 
 ## Upgrade a Docker Compose install
 
@@ -34,6 +35,7 @@ The line `database migrations are up to date` means the database is ready.
 1. Back up the database, the file storage and the master key.
 2. Update your checkout to the new version, then build:
    ```bash
+   git pull
    bun install
    bun run build
    ```
@@ -58,7 +60,7 @@ If you would rather run migrations as their own step, for example in a deploy pi
    ```
 3. Start or restart the nodes.
 
-Migrations only add to the database and never take away something an older version needs, so old and new nodes can run side by side while you restart them one after another.
+Most migrations only add to the database, but some remove what the new version no longer uses. An older version isn't guaranteed to keep working once the database is migrated, so with several nodes, replace them all in one go rather than over a long period.
 
 ## There is no downgrade
 
@@ -66,9 +68,9 @@ The server has no down migrations. Once a newer version has migrated the databas
 
 ## App and server versions
 
-The app and the server agree on a protocol version when the app connects. The server publishes the version it speaks and the oldest it accepts at `/.well-known/cilica`, and it accepts the current client protocol and the one before it. An app that is too old for the server, or a server that is too old for the app, is refused with a message saying which one to update.
+The app and the server agree on a protocol version when the app connects. The server publishes the version it speaks and the oldest it accepts at `/.well-known/cilica`, and it accepts the current client protocol and the one before it. An app that is too old for the server says "This server needs a newer version of Cilica. Update Cilica, then try again." A server that is too old for the app makes the app say "This server is too old for this version of Cilica. Ask whoever runs it to update it."
 
-Both versions are 1 today, so every app works with every server. When that changes, upgrade the server before people update their apps.
+Both versions are 1 today, so every app works with every server. When that changes, upgrade the server before people update their apps: a newer server still accepts the previous app, but a newer app refuses an older server.
 
 ## After the upgrade
 

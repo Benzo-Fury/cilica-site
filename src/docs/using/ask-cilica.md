@@ -29,7 +29,7 @@ There are other ways in:
 
 A message can be up to 20,000 characters. For anything longer, put the text in a note and ask about the note.
 
-### Suggestions
+### Ideas to start with
 
 With no conversation open, the panel shows the heading **Ready when you are** and up to three ideas under **Suggested**. Click one to send it at once. The ideas depend on where you are: a meeting note offers things like **List action items** and **Draft a follow-up email**, a written note offers **Tighten this note** or **Find related notes**, and Home offers **Weekly digest**.
 
@@ -115,7 +115,7 @@ Each request starts or continues a conversation. Cilica names a conversation aft
 
 - **New conversation** in the panel header returns to the resting screen.
 - The resting screen lists your most recent conversations, with running ones first. **See all {N} conversations** opens the full list, grouped under **Today**, **Yesterday** and **Earlier**.
-- **Delete this conversation** removes one. A notification offers **Undo** for a few seconds.
+- **Delete this conversation** removes one. A notification offers **Undo** for about 5 seconds.
 
 ### How long conversations are kept
 
@@ -129,9 +129,11 @@ Deleting a conversation does not undo anything. Changes Cilica made to your note
 | --- | --- |
 | Message length | 20,000 characters |
 | Steps Cilica can take | 40 |
-| Changes it can make | 200 |
-| Notes it can change | 1,000 |
+| Write actions, such as an edit or a move | 200 |
+| Notes it can change or suggest changes to | 1,000 |
 | Notes it can change before it must ask you | 5 |
+
+One action can move many notes at once, so the write and note limits only stop a request that has run away. Real work does not reach them.
 
 When Cilica reaches the step limit it stops and says so. Ask it to continue if there is more to do. In a long conversation the oldest exchanges are dropped from what the model sees to keep within its limits. Start a new conversation if Cilica seems to have lost the thread.
 

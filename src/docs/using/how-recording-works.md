@@ -37,6 +37,8 @@ Out of the box: Zoom, Microsoft Teams, Google Meet, Slack, WhatsApp, FaceTime, W
 
 Desktop apps are recognised by the app itself. Meetings in a browser, such as Google Meet or Teams on the web, are recognised from the window title. That works on macOS only, in Chrome, Safari, Edge, Arc, Firefox, Brave, Vivaldi and Opera, and only if you allow the optional **Accessibility** permission.
 
+The list lives in **Settings › Recording › Meeting apps**. Click the cross on an app to stop Cilica noticing it, or type an app's name in the field under the list and choose **Add**. Cilica can also recognise Skype on macOS and Whereby in a browser on macOS, which are not on the list until you add them by those names. A name Cilica does not recognise has no effect. **Reset list** puts the default list back.
+
 Detection is a convenience. You can record any call, in any app, by starting the recording yourself. See [Record a meeting](/docs/using/record-a-meeting/).
 
 ### Where is the audio stored?
@@ -101,7 +103,7 @@ Three at most, all shown under **Settings › Recording › Permissions**:
 | **System audio** | Hearing the other people on the call | Yes, on macOS |
 | **Accessibility** | Reading meeting window titles, to notice browser meetings | Optional, macOS only |
 
-Cilica does not ask for screen recording or notification permissions. On macOS, the system audio permission may only show as confirmed once you have recorded.
+Cilica does not ask for notification permission, and it never captures your screen. On macOS, the system audio permission is listed in **System Settings › Privacy & Security › Screen & System Audio Recording**, so Cilica appears there. It uses only the audio part. The permission may only show as confirmed once you have recorded.
 
 ### Can I record into a note I already have?
 

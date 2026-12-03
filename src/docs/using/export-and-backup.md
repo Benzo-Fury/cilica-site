@@ -97,7 +97,7 @@ When you sign in to a Cilica server, sync keeps an encrypted copy of your notes 
 - Notes, with their categories, transcripts and images.
 - Saved people.
 - Scheduled tasks and conversations with Cilica.
-- Most settings.
+- Many of your settings, such as your theme, sounds and keybinds.
 
 ---
 

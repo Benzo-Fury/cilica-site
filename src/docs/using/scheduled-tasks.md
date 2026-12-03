@@ -74,7 +74,7 @@ The report shows the run's summary and its suggestions in groups:
 | Group | What it holds |
 | --- | --- |
 | **Merge** | Notes that cover the same topic |
-| **Trim** | Content that could go |
+| **Trim** | Content that could go, and any other edit to a note's text |
 | **Delete** | Notes, categories or people that look stale |
 | **Other suggestions** | Renames, moves and new notes |
 
@@ -89,6 +89,7 @@ A few things to know:
 
 - **Dismissed suggestions do not come back.** The task remembers what you dismissed, and what is still waiting, and does not suggest it again.
 - **Stale suggestions are refused.** If a note changed after the suggestion was made, the card says so and stays open. Run the task again for a fresh one.
+- **Applied changes can be undone.** Applying one card shows a notification with **Undo**. **Apply all** shows none, but every applied change is listed in **Cilica activity**, with **Undo** for as long as nobody has changed the same thing since. Deleting a Saved person cannot be undone.
 - **Applied changes are versioned.** Every change saves a version of the note first, and trashed notes stay in Trash for 30 days. See [Review and undo Cilica's changes](/docs/using/review-and-undo/).
 
 ## Choose where a task runs

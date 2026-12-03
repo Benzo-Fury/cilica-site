@@ -29,7 +29,7 @@ Override values are read differently from the start-up variables in [Configurati
 | Switch | JSON, so exactly `true` or `false` | `CILICA_WEB_EDITOR=false` |
 | Number | JSON, so digits only | `CILICA_INVITE_DAYS=30` |
 
-> **Note:** Overrides are not checked when the server starts. A bad value, such as `CILICA_WEB_EDITOR=off`, only fails when the server first reads that setting, and the feature that needs it then returns an error. After changing an override, open the dashboard page that shows the setting and confirm it reads as you expect.
+> **Note:** Overrides are not checked when the server starts. A bad value, such as `CILICA_WEB_EDITOR=off`, fails each time the server reads that setting: requests that need it answer "Something went wrong on the server", and the dashboard can't load its settings at all. The log has an "unhandled request error" that names the variable, or a JSON parse error for a switch or number. After changing an override, open **Settings** in the dashboard and confirm it loads and the setting reads as you expect.
 
 ## Name and branding
 
@@ -59,7 +59,7 @@ Dashboard: **Settings**, section **Email**. See [Email](/docs/self-hosting/email
 | Label | Key | Default | Environment override | What it does |
 | --- | --- | --- | --- | --- |
 | How email is sent | `email.transport` | `log` | `CILICA_EMAIL_TRANSPORT` | `log` (Log only), `smtp`, `resend` or `postmark`. `log` sends nothing. It only records that an email would have been sent. |
-| From address | `email.from` | empty | `CILICA_EMAIL_FROM` | The From address, for example `Cilica <hello@example.com>`. Up to 200 characters. |
+| From address | `email.from` | empty | `CILICA_EMAIL_FROM` | The From address, for example `Cilica <hello@example.com>`. Up to 200 characters. When it is empty, the server sends from `<server name> <no-reply@localhost>`. Set an address your provider accepts. |
 | SMTP server | `email.smtpUrl` | empty | `SMTP_URL` | The SMTP server, as `smtps://user:password@host:465`. Must start with `smtp://` or `smtps://`. Secret. |
 | Email API key | `email.apiKey` | empty | `CILICA_EMAIL_API_KEY` | The API key for Resend or Postmark. Secret. |
 
@@ -97,11 +97,13 @@ Dashboard: **Services**, section **Sharing**.
 
 Dashboard: **Services**, section **Remote tasks**.
 
-| Key | Default | Environment override | What it does |
-| --- | --- | --- | --- |
-| `remoteTasks.enabled` | on | `CILICA_REMOTE_TASKS` | Lets people's scheduled tasks run on this server while their computers are off. Needs the task runner and an AI provider. |
-| `remoteTasks.concurrency` | `2` | `CILICA_REMOTE_TASKS_CONCURRENCY` | How many task runs each task-runner node does at once. 1 to 64. |
-| `remoteTasks.maxRunMinutes` | `10` | none | How long one task run may take before the server stops it. 1 to 60. |
+| Label | Key | Default | Environment override | What it does |
+| --- | --- | --- | --- | --- |
+| Run tasks on this server | `remoteTasks.enabled` | on | `CILICA_REMOTE_TASKS` | Lets people's scheduled tasks run on this server while their computers are off. Needs the task runner and an AI provider. |
+| Runs at once, per node | `remoteTasks.concurrency` | `2` | `CILICA_REMOTE_TASKS_CONCURRENCY` | How many task runs each task-runner node does at once. 1 to 64. |
+| Longest run | `remoteTasks.maxRunMinutes` | `10` | none | How long one task run may take before the server stops it. 1 to 60. |
+
+The dashboard offers a choice of common values for the last two. The management API takes any value in the range.
 
 ## What is not a setting
 

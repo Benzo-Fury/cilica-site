@@ -31,7 +31,7 @@ Every page can also be found from the command palette. Press <kbd>Cmd</kbd>+<kbd
 
 | Group | Setting | What it does | Options | Default |
 | --- | --- | --- | --- | --- |
-| Startup | Open Cilica when you log in | Starts Cilica when you log in to your computer, so it can listen for meetings. | On, off | Off |
+| Startup | Open Cilica when you log in | Opens Cilica when you log in to your computer, so it can listen for meetings. Its window opens too: close it and Cilica stays in the menu bar or tray while **Listen for meetings** is on. | On, off | Off |
 | Writing | Check spelling | Underlines misspelt words as you type. Right-click one for suggestions. | On, off | On |
 | Writing | Shrink large images | Resizes images wider or taller than 2560 px when you add them, so notes take less space. Animated GIFs are kept as they are. | On, off | Off |
 | Writing | Find text in images | Reads the words in your images on your computer, so search and Cilica can find them. Nothing leaves your computer. Shown on macOS only. | On, off | On |
@@ -67,6 +67,7 @@ What this page shows depends on whether you are signed in. See [Accounts and ser
 | Group | Setting | What it does | Options | Default |
 | --- | --- | --- | --- | --- |
 | Account | Your name and email | **Sign out** ends the session on this computer. Your notes stay. | Button | n/a |
+| Sync | End-to-end encryption | Whether this computer has unlocked your notes. Until it has, this row walks you through setting up encryption or unlocking. | Read only, with the next step | n/a |
 | Account | Server | **Change server** signs you out first, then lets you pick another. Not shown in the web editor. | Button | n/a |
 | Sync | Sync | Shows the state of sync and when it last ran. **Sync now** starts a sync. | Button | n/a |
 | Sync | Storage | What your account keeps on the server, encrypted. Images and backed-up recordings count toward it. Hidden when the server does not report usage. | Read only | n/a |
@@ -113,7 +114,7 @@ No bot joins the call. Cilica records your microphone and the call audio on your
 | --- | --- | --- | --- | --- |
 | Meetings | Listen for meetings | Notices when a meeting app starts using the microphone. The tray menu's "Listening for meetings" is the same setting. | On, off | On |
 | Meetings | When a meeting starts | **Ask first** shows a message with a Record button. **Start recording** starts on its own and shows a message with a way to stop. | Ask first, Start recording | Ask first |
-| Meetings | Meeting apps | The apps that count as a meeting when they hold the microphone. Remove an app, add one, or use **Reset list** to put back the defaults. | A list of app names | Zoom, Microsoft Teams, Google Meet, Slack, WhatsApp, FaceTime, Webex, Discord, Around |
+| Meetings | Meeting apps | The apps that count as a meeting when they hold the microphone. Remove an app, add one Cilica recognises, or use **Reset list** to put back the defaults. | A list of app names | Zoom, Microsoft Teams, Google Meet, Slack, WhatsApp, FaceTime, Webex, Discord, Around |
 | Microphone | Input | The microphone that hears you. Call audio is always captured from your computer's output. | System default, or any input device | System default |
 | Permissions | Microphone | Hears you in meetings and voice notes. | Status, with a button to allow it | n/a |
 | Permissions | System audio | Hears the other people on the call. macOS may only confirm it once you record. | Status, with a button to allow or check it | n/a |
@@ -121,7 +122,7 @@ No bot joins the call. Cilica records your microphone and the call audio on your
 | Audio | Keep recordings for | How long the audio files are kept. Transcripts and notes are kept. Only the audio is removed. | 7 days, 30 days, 90 days, Always | 30 days |
 | Audio | Recording notice | **Show again** brings back the one-time reminder to tell people you are recording, before the next recording. | Button | Shown once |
 
-Cilica can recognise these apps: Zoom, Microsoft Teams, Google Meet, Slack, WhatsApp, FaceTime, Webex, Discord, Around, Skype and Whereby. Skype and Whereby are not on the default list, so add them by name if you use them. A name Cilica does not recognise has no effect.
+Cilica can recognise these apps: Zoom, Microsoft Teams, Google Meet, Slack, WhatsApp, FaceTime, Webex, Discord, Around, Skype and Whereby. Skype and Whereby are not on the default list, so add them by name if you use them. The field accepts any name, but a name Cilica does not recognise never matches a meeting.
 
 Each permission shows as "Allowed", "Not needed", "Waiting for your answer…" or "Not confirmed yet". You can change them later in your system's own settings.
 
@@ -146,7 +147,7 @@ See [Transcription](/docs/using/transcription/) and [Speakers and people](/docs/
 
 Once you have transcribed something on your computer, the top of the page shows how much audio has been transcribed there.
 
-With **Label speakers** set to Off, transcript lines carry no speaker names.
+With **Label speakers** set to Off, transcript lines carry no speaker names, and the transcript says that speakers are not labelled in that meeting. The text given to Cilica for the summary still marks each line as yours or the call's.
 
 ## AI
 
@@ -163,7 +164,7 @@ This page sets up the model behind Cilica, the assistant that writes meeting sum
 | Local model | Ollama | For Ollama: downloads and starts Ollama, then lists models to download, use or delete. The model you choose does both jobs above. | A list of models | None until you choose |
 | Usage | Used this month | With the Cilica provider: the credits you have used this month and when they renew. | Read only | n/a |
 | Changes | Apply edits without asking | Cilica's edits to a note apply at once instead of waiting for your review. Every change is versioned and can be undone. Deleting, merging and moving many notes always ask first, whatever this says. | On, off | Off |
-| When you're not asking | Suggest things to do | Shows up to 3 ideas for the open note when no conversation is open. Turn it off and Cilica only uses your model when you ask it something. | On, off | On |
+| When you're not asking | Suggest things to do | Shows up to 3 ideas for the open note when no conversation is open. Turning it off stops only these ideas. Summaries, conversation titles and scheduled tasks still use your model. | On, off | On |
 | Conversations | Delete conversations after | Counted from the last message. Changes Cilica made to your notes stay, and stay in Cilica activity. | 1 day, 7 days, 30 days, 90 days, Never | 7 days |
 
 Cilica downloads and installs Ollama for you on macOS only. On Windows and Linux, install it from ollama.com first.
@@ -226,7 +227,7 @@ When you sign in and sync, these settings follow you to your other devices:
 - Check spelling and Shrink large images.
 - Your keyboard shortcuts, Safe for work, Open notes in tabs and the achievement toast.
 
-These stay on each computer: your microphone, speech and voice models, the assistant's provider, models and keys, Open Cilica when you log in, updates, and Back up recordings.
+These stay on each computer: Listen for meetings, your microphone, where you transcribe and the speech and voice models, Label speakers, the assistant's provider, models and keys, Frosted controls, Find text in images, Open Cilica when you log in, updates, and Back up recordings.
 
 ## Related
 

@@ -14,7 +14,7 @@ Importing is part of the desktop app. It is not available in the web editor.
 3. If the app has more than one way in, pick one under **How to import**. Follow the numbered steps shown for it.
 4. Give Cilica the data: choose a location it found, drop or choose your export files, save an API key, or paste text.
 5. Check the preview, titled **Ready to import**.
-6. Choose **Import**.
+6. Choose the import button. It shows how many notes will come in, for example **Import 12 notes**.
 
 You can also import during first-run setup, in the step called **Bring your notes**. It offers the apps Cilica found on your computer.
 
@@ -41,7 +41,7 @@ The preview shows:
 
 It also asks two questions:
 
-- **Where notes go**: **Keep folders as categories**, one category called "From {app}", or **No category**. A folder inside a folder becomes one category named "Parent / Child", because categories do not nest.
+- **Where notes go**: **Keep folders as categories** (offered when the data has folders), one category called "From {app}", or **No category**. A folder inside a folder becomes one category named "Parent / Child", because categories do not nest.
 - **Which of these is you?** This appears when transcripts name their speakers. Pick your name and your lines are labelled "You", as in meetings that Cilica records.
 
 ### While it runs
@@ -69,7 +69,7 @@ There are 13 notes apps.
 
 | App | How to import | What comes across | Not imported |
 | --- | --- | --- | --- |
-| Obsidian | From this computer, or choose the vault folder or a zip of it | Notes, folders as categories, tags and properties, images, dates. `[[Links]]` are kept as written, and Cilica reads them as links. | Canvases, Bases, Excalidraw drawings, themes, plugins and settings, PDFs and other files. Dataview queries are kept as code blocks and are not run. An embedded note shows as its name. |
+| Obsidian | From this computer, or choose the vault folder or a zip of it | Notes, folders as categories, tags and properties, images, dates. `[[Links]]` are kept as written, and Cilica reads them as links. Highlights become bold, and a callout becomes a quote whose first line is bold. | Canvases, Bases, Excalidraw drawings, themes, plugins and settings, PDFs and other files. Dataview queries are kept as code blocks and are not run. An embedded note becomes a line naming it. |
 | Apple Notes | **Read Apple Notes** on a Mac, or a Markdown export from Notes | Notes, folders as categories, images, dates | Locked notes, scans, drawings, PDFs and audio. Notes in Recently Deleted. |
 | Notion | The export zip, as **Markdown & CSV** with subpages and folders included | Pages, the page hierarchy as categories, images. Each database row becomes its own note. | Table and board views, comments, page history |
 | Evernote | One `.enex` export per notebook | Notes, notebooks as categories, tags, images, checklists, dates. The source address becomes a property. | Encrypted text, PDFs and other files, reminders |
@@ -114,7 +114,7 @@ Where a row lists an API key, the plan needed is the one Cilica shows on the Imp
 | Fellow | Notes exported to Word, or paste | Notes, agendas, action items |
 | Supernormal | Paste | Notes, transcript, speakers |
 | Notta | Exported TXT, DOCX or SRT files | Transcript, speakers, timestamps |
-| Plaud | The transcript exported as TXT or SRT, and the summary as MD | Summary, transcript, speakers, timestamps |
+| Plaud | The transcript exported as TXT or SRT, and the summary as MD | Summary, transcript, speakers, timestamps. The summary arrives as a note of its own, beside the transcript. |
 | MacWhisper | Exported SRT, VTT or Markdown files | Transcript, speakers, timestamps |
 | Superwhisper | A meeting's Markdown file, or paste | Summary, your notes, transcript |
 | Shadow | Shadow's folder of Markdown files | Notes, transcript, speakers |
@@ -167,7 +167,7 @@ Folders become categories, and images that notes link to come along inside the n
 - Audio and video are never imported.
 - PDFs, spreadsheets, presentations and other files that are not notes are left out and listed under **Not imported**.
 - Images over 2 MB are left out. A line in the note marks where each one was.
-- Files over 64 MB are skipped.
+- Files over 64 MB are skipped without a mention under **Not imported**.
 - A note that is already in Cilica is not updated by a later import.
 - Cilica does not spot the same meeting arriving from two different apps. Both are imported.
 - Speakers in imported transcripts are not linked to your Saved people.

@@ -36,7 +36,13 @@ If the problem is with the assistant, Settings › Cilica activity lists each st
 
 ### Logs
 
-Cilica does not write a log file. If you are asked for logs, start Cilica from a terminal and its messages appear there. On macOS, run the program inside `Cilica.app/Contents/MacOS/` from a terminal.
+Cilica does not write a log file. If you are asked for logs, quit Cilica, then start it from a terminal and its messages appear there. On macOS, run:
+
+```bash
+/Applications/Cilica.app/Contents/MacOS/cilica-desktop
+```
+
+On Linux, run the AppImage from a terminal, or `cilica-desktop` if you installed the `.deb` or `.rpm` package.
 
 Windows builds have no console, so there is no output to collect there.
 

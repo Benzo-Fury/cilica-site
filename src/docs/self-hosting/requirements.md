@@ -49,7 +49,7 @@ Give the server a host name of its own, such as `notes.example.com`. You set it 
 - **The server has no TLS of its own.** Put a reverse proxy such as Caddy or nginx in front of it. The proxy must pass WebSocket connections, large uploads and long-lived responses. See [Reverse proxy](/docs/self-hosting/reverse-proxy/).
 - **Use a dedicated host name, not a sub-path.** Hosting under a path such as `https://example.com/cilica` is not supported. The server expects to own the whole host.
 - **A server on your local network needs TLS too.** The app accepts plain `http` only for `localhost`, `127.0.0.1` and `::1`.
-- **Passkeys are tied to the host name.** If you change the host name later, passkeys made for the old one stop working. Pick the name before people start using the server.
+- **Passkeys are tied to the host name.** If you change the host name later, passkeys made for the old one stop working, both for signing in and for unlocking notes in the web editor. Pick the name before people start using the server.
 
 The server listens on port `8080` by default.
 
@@ -66,26 +66,31 @@ Files and large snapshots are stored encrypted, in one of two places:
 - **Disk.** The default. A folder on the server's machine: `/data/blobs` in Docker, on the `blobs` volume, or `./data/blobs` beside the single binary unless you set `CILICA_STORAGE_DIR`.
 - **An S3-compatible bucket.** Set `CILICA_STORAGE=s3` and `S3_BUCKET`, plus `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY` as your provider needs.
 
+With a bucket, devices upload and download files straight from it, using short-lived links the server signs. The web editor downloads from the bucket inside the browser, so the bucket needs a CORS rule that allows `GET` requests from your server's public address, such as `https://notes.example.com`. Without it, files and images don't open in the web editor. The desktop app doesn't need the rule.
+
 One server node works well with disk. More than one node needs a bucket, and Valkey. See [Scaling](/docs/self-hosting/scaling/) and [Configuration](/docs/self-hosting/configuration/).
 
 ## Outbound network
 
 The server never contacts Cilica. It sends no telemetry and checks no licence server. It makes outbound connections only to the services you set up:
 
+- your PostgreSQL database, and Valkey and an S3-compatible bucket if you use them
 - your email provider, or SMTP server
 - model providers and transcription providers, if you add any
 - webhook receivers, if you add any
 
 Providers on a private network, such as Ollama on the same machine, are allowed by default.
 
+Building is different: a build fetches dependencies, and a build that embeds a pinned web editor release downloads it from the app repository's releases on GitHub.
+
 ## For the optional parts
 
-The web editor and the task runner are built from the [app repository](https://github.com/CilicaApp/client), not the server repository. You need a checkout of it, plus:
+The web editor and the task runner come from the [app repository](https://github.com/CilicaApp/client), not the server repository.
 
-| Part | To build it you need |
+| Part | What you need |
 | --- | --- |
-| Web editor | Bun, Rust with the `wasm32-unknown-unknown` target, and the `wasm-bindgen-cli` version named in the app repository's `Cargo.lock`. |
-| Task runner | Rust (`cargo`). In Docker, the image build compiles it for you from the checkout. |
+| Web editor | Nothing more when the server repository pins a web editor release in `web-editor.lock.json`: the build downloads it and checks it. To build it yourself instead: a checkout of the app repository, Bun, Rust with the `wasm32-unknown-unknown` target, and the `wasm-bindgen-cli` version named in the app repository's `Cargo.lock`. |
+| Task runner | A checkout of the app repository and Rust (`cargo`). In Docker, the image build compiles it for you from the checkout. |
 
 Remote scheduled tasks also need a model provider set up on the server. See [Optional parts](/docs/self-hosting/optional-parts/).
 

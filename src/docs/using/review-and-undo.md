@@ -77,7 +77,7 @@ Destructive actions always show a confirmation card marked **Asks every time**. 
 | Move to Trash | The notes, and that they stay in Trash for 30 days | **Move to Trash** / **Keep** |
 | Merge | The notes, a preview of the merged note, and that the originals move to Trash | **Merge {N} notes** / **Keep separate** |
 | Delete category | How many notes move back to Notes. No note is deleted. | **Delete {name}** / **Keep** |
-| Delete person | That Cilica forgets their voice and past meetings keep the speaker's name | **Delete {name}** / **Keep** |
+| Delete person | That Cilica deletes the person and forgets their voice. In past meetings their speakers go back to labels such as Person 1. | **Delete {name}** / **Keep** |
 | Move many notes | Each note and where it goes | **Move {N} notes** / **Leave them** |
 
 This check is enforced by the app. No setting, and nothing the model decides, can skip it.
@@ -90,7 +90,7 @@ You have three ways to undo everything a request changed:
 - Click **Undo all** on the **What changed** card.
 - Press <kbd>Cmd</kbd>+<kbd>Z</kbd>, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> on Windows and Linux, while the cursor is not in a text field. This undoes Cilica's most recent request or accepted change, once.
 
-Accepting a single card also gives you an **Undo** for that change.
+Accepting a single card also gives you an **Undo** for that change. So does applying a single suggestion from a scheduled task's report. **Apply all** in a report shows no notification, but each change it made has **Undo** in the activity log.
 
 Undo works backwards from the newest change. If you have since edited the same text yourself, it stops at that change and tells you how many changes it undid and why it stopped. Use version history for the rest.
 
@@ -106,7 +106,7 @@ Each row shows:
 - **Undo**, while the change can still be undone.
 - **Suggestion**, on rows that made a card, to open that card again.
 
-Expand a row to see the details of the step. The summaries Cilica writes after meetings are listed here too.
+Expand a row to see what Cilica was asked to do in that step, and the error if it failed. The summaries Cilica writes after meetings, and changes applied from scheduled task reports, are listed here too.
 
 The log is never cleared. Deleting a conversation, or letting it expire, keeps its rows here.
 
@@ -129,7 +129,7 @@ Restoring saves the current text as a version first, so a restore can itself be 
 
 Nothing Cilica does deletes a note outright. Notes it removes, and the originals of a merge, go to Trash and stay there for 30 days. Open Trash from the foot of the page list in Settings, or choose **Open Trash** in the command palette, then click **Restore**.
 
-> **Warning:** After 30 days in Trash a note is deleted for good, with its history. Deleting a Saved person cannot be undone from Trash.
+> **Warning:** After 30 days in Trash a note is deleted for good, with its history. Deleting a Saved person cannot be undone at all: the voiceprint cannot be rebuilt, and people do not go to Trash.
 
 ## How transcripts are kept from steering Cilica
 
