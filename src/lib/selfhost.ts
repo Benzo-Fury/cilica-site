@@ -23,7 +23,7 @@ export const features: { art: ArtName; title: string; body: string }[] = [
   { art: "clock", title: "Tasks that run while you're away", body: "Scheduled tasks can run on the server with your computer off. A separate runner process opens one task for one run, proposes its changes and exits. Nothing changes until you accept." },
   { art: "dashboard", title: "An admin dashboard", body: "Accounts, organisations, plans, providers, background jobs and an audit log, built in at /admin. It shows metadata only, because that's all the server has." },
   { art: "plug", title: "An API and webhooks", body: "Everything the dashboard does is also a management API call, with scoped keys and an OpenAPI document. Signed webhooks tell your other systems what happened." },
-  { art: "key", title: "Sign-in on your terms", body: "A new server is invite only. Open it to everyone or to your email domains when you want. Admins need a passkey or two-factor, and anything destructive asks them to confirm it's them again." },
+  { art: "key", title: "Sign-in on your terms", body: "A new server is invite only. Open it to everyone or to your email domains when you want. Admins must set up a passkey or two-factor, and anything destructive asks them to confirm it's them again." },
 ];
 
 /** The metadata a server needs to do its job. */
